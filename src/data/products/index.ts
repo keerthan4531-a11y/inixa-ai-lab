@@ -4,6 +4,7 @@ import { beatboxPro } from './beatbox-pro'
 import { beatboxLite } from './beatbox-lite'
 import { beatboxUltra } from './beatbox-ultra'
 import { mytube } from './mytube'
+import { mytube2 } from './mytube-2'
 import { lumina } from './lumina'
 import { liquidStream } from './liquid-stream'
 import { clipster } from './clipster'
@@ -18,6 +19,7 @@ const rawProducts: Product[] = [
   beatboxLite,
   beatboxUltra,
   mytube,
+  mytube2,
   lumina,
   liquidStream,
   clipster,
@@ -56,6 +58,7 @@ export {
   beatboxLite,
   beatboxUltra,
   mytube,
+  mytube2,
   lumina,
   liquidStream,
   clipster,

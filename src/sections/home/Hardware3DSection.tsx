@@ -20,6 +20,7 @@ const BEST_SHOWCASE_SHOT: Record<string, string> = {
   'inixa-ai': 'shot-1',      // AI Chat Interface
   'liquid-stream': 'shot-1', // Live Stream Hub (edge-to-edge high-def channels)
   'mytube': 'shot-1',        // Trending Feed & Home (clean zero-ad algorithmic feed)
+  'mytube-2': 'shot-3',      // MeeTune Player & Synced Lyrics
   'lumina': 'shot-1',        // Fire Wipe Engine & Sandbox
   'clipster': 'shot-5',      // Format Transcoder (multi-format video converter)
   'wikipedia-infopedia': 'shot-1',

@@ -697,6 +697,80 @@ export const SCREENSHOT_MAP: Record<string, Record<string, ScreenshotMeta>> = {
       "whatItShows": "Reading Lists & Bookmarks",
       "altText": "Organize saved research into themed lists, synced to your account."
     }
+  },
+  "mytube-2": {
+    "shot-1": {
+      "product": "mytube-2",
+      "featureId": "shot-1",
+      "originalFile": "home.jpg",
+      "assetPath": "/shots/my-tube-2/home.jpg",
+      "whatItShows": "Liquid Glass Home & Autoplay",
+      "altText": "MyTube 2.0 frosted glass tab bar with ambient glow and autoplay video feed."
+    },
+    "shot-2": {
+      "product": "mytube-2",
+      "featureId": "shot-2",
+      "originalFile": "meetune_home_new.jpg",
+      "assetPath": "/shots/my-tube-2/meetune_home_new.jpg",
+      "whatItShows": "MeeTune Music Hub",
+      "altText": "MeeTune music mode with YouTube Music home, moods, playlists, and AI Karaoke."
+    },
+    "shot-3": {
+      "product": "mytube-2",
+      "featureId": "shot-3",
+      "originalFile": "meetune_player.jpg",
+      "assetPath": "/shots/my-tube-2/meetune_player.jpg",
+      "whatItShows": "MeeTune Player & Synced Lyrics",
+      "altText": "Glacier Liquid Glass music player with word-by-word synced lyrics and Best Part jump."
+    },
+    "shot-4": {
+      "product": "mytube-2",
+      "featureId": "shot-4",
+      "originalFile": "compact_player.jpg",
+      "assetPath": "/shots/my-tube-2/compact_player.jpg",
+      "whatItShows": "Compact Watch Page",
+      "altText": "Streamlined watch page placing actions beside Subscribe and top comments below."
+    },
+    "shot-5": {
+      "product": "mytube-2",
+      "featureId": "shot-5",
+      "originalFile": "most_replayed.jpg",
+      "assetPath": "/shots/my-tube-2/most_replayed.jpg",
+      "whatItShows": "Most Replayed Heatmap",
+      "altText": "Audience retention heatmap graph over the seek bar with frame preview."
+    },
+    "shot-6": {
+      "product": "mytube-2",
+      "featureId": "shot-6",
+      "originalFile": "equalizer.jpg",
+      "assetPath": "/shots/my-tube-2/equalizer.jpg",
+      "whatItShows": "10-Band Live Equalizer",
+      "altText": "In-player parametric equalizer with presets and 200% audio boost."
+    },
+    "shot-7": {
+      "product": "mytube-2",
+      "featureId": "shot-7",
+      "originalFile": "youtube_mode.jpg",
+      "assetPath": "/shots/my-tube-2/youtube_mode.jpg",
+      "whatItShows": "Classic YouTube Mode",
+      "altText": "Docked bottom bar and top search layout in classic YouTube Mode."
+    },
+    "shot-8": {
+      "product": "mytube-2",
+      "featureId": "shot-8",
+      "originalFile": "channel.jpg",
+      "assetPath": "/shots/my-tube-2/channel.jpg",
+      "whatItShows": "Channels & Community Posts",
+      "altText": "Creator channel page with banner, tabs, and channel video search."
+    },
+    "shot-9": {
+      "product": "mytube-2",
+      "featureId": "shot-9",
+      "originalFile": "search.jpg",
+      "assetPath": "/shots/my-tube-2/search.jpg",
+      "whatItShows": "Precision Search & Filters",
+      "altText": "Fast search with Videos, Shorts, Live, and Recently uploaded chips."
+    }
   }
 }
 

@@ -23,6 +23,7 @@ const ROW_1_PRODUCTS: ProductItem[] = [
 const ROW_2_PRODUCTS: ProductItem[] = [
   { name: 'BeatBox Lite', version: 'v1.2.0', category: 'audio', accentColor: '#10b981' },
   { name: 'MyTube', version: 'v3.1.0', category: 'video', accentColor: '#ef4444' },
+  { name: 'MyTube 2.0', version: 'v3.7.8', category: 'video', accentColor: '#ff2e63' },
   { name: 'Liquid Stream', version: 'v1.4.2', category: 'streaming', accentColor: '#3b82f6' },
   { name: 'Infopedia Alpha', version: 'v2.7.0-alpha', category: 'knowledge', accentColor: '#eab308' },
   { name: 'BeatBox Pro', version: 'v2.4.2', category: 'audio', accentColor: '#a855f7' },

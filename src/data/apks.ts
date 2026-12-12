@@ -322,6 +322,28 @@ export const APK_CATALOG: Record<string, ProductApk[]> = {
       ],
     },
   ],
+  'mytube-2': [
+    {
+      version: 'v3.7.8',
+      versionCode: 30708,
+      releaseDate: '2026-12-12',
+      fileName: 'mytube-2-v3.7.8-universal.apk',
+      sizeBytes: 68853295,
+      sizeFormatted: '65.7 MB',
+      abi: 'Universal (ARM64, ARMv7, x86_64)',
+      minSdk: 24,
+      targetSdk: 35,
+      downloadPath: '/downloads/mytube-2/mytube-2-v3.7.8-universal.apk',
+      isLatest: true,
+      changelog: [
+        "MeeTune Music Mode with word-by-word synced lyrics and Glacier Liquid Glass player",
+        "On-Device AI Karaoke vocal remover with zero cloud uploads",
+        "MeeTuneMix DJ crossfading and MIT KEMAR Spatial Audio with head tracking",
+        "Media3 SABR adaptive video streaming, Most Replayed heatmap, and 10-band equalizer",
+        "Android Auto support, SponsorBlock, and 4K offline video/audio downloads",
+      ],
+    },
+  ],
 }
 
 export const ALL_VERIFIED_APKS: (ProductApk & { productId: string })[] = Object.entries(APK_CATALOG).flatMap(
@@ -339,6 +361,8 @@ export const ALL_APKS = ALL_VERIFIED_APKS.map((apk) => ({
       ? 'BeatBox Ultra'
       : apk.productId === 'mytube'
       ? 'MyTube Music'
+      : apk.productId === 'mytube-2'
+      ? 'MyTube 2.0'
       : apk.productId === 'lumina'
       ? 'Lumina Browser'
       : apk.productId === 'liquid-stream'

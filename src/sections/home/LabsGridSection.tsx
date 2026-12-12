@@ -31,6 +31,7 @@ const PRODUCT_COVERS: Record<string, string> = {
   'beatbox-lite': '/shots/beat-box-lite/68b49f8c-9460-4dd6-a897-9b104d396ce4.jpg',
   'beatbox-ultra': '/shots/beat-box-ultra/2f3b1fcc-0f44-4b3b-8e32-0c567eb5cf0d.jpg',
   'mytube': '/shots/my-tube/0dc8c448-f622-445e-9d91-3d369983fe0b.jpg',
+  'mytube-2': '/shots/my-tube-2/meetune_home_new.jpg',
   'lumina': '/shots/lumina/1dbdeee2-29bd-428c-9a98-2ef080a1a015.jpg',
   'liquid-stream': '/shots/liquid-streaming/42ef5c25-7aac-48ce-80d0-606989fba156.jpg',
   'clipster': '/shots/clipster/089378e2-9f36-4469-9b1f-bb71b23e803d.jpg',
@@ -114,6 +115,25 @@ const FLAGSHIP_RAIL_ITEMS: PictureRailItem[] = [
       'Invidious & Piped Decentralized Gateway',
       'True Background PIP Video Engine',
       'Automated SponsorBlock Segment Skipping'
+    ]
+  },
+  {
+    id: 'mytube-2',
+    title: 'MyTube 2.0',
+    artist: 'Liquid Glass YouTube & AI Karaoke',
+    year: 'v3.7.8',
+    image: PRODUCT_COVERS['mytube-2'],
+    aspect: 0.48,
+    frame: 'black',
+    mat: false,
+    drop: -0.02,
+    tag: 'v3.7.8 • 65.7 MB',
+    apkUrl: '/downloads/mytube-2/mytube-2-v3.7.8-universal.apk',
+    details: [
+      'io.yash.meetube',
+      'MeeTune Music Side + On-Device AI Karaoke',
+      'Media3 SABR 4K Video + Most Replayed Heatmap',
+      'MIT KEMAR Spatial Audio & Android Auto'
     ]
   },
   {
