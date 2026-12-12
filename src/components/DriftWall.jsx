@@ -50,6 +50,7 @@ const DriftWall = ({
   const planeRef = useRef(null);
   const trackRefs = useRef([]);
   const rafRef = useRef(null);
+  const visibleRef = useRef(false);
 
   const offsetsRef = useRef([]);
   const velocitiesRef = useRef([]);
@@ -123,6 +124,11 @@ const DriftWall = ({
 
   useEffect(() => {
     const animate = ts => {
+      if (!visibleRef.current || document.hidden) {
+        lastTsRef.current = null;
+        rafRef.current = null;
+        return;
+      }
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
       lastTsRef.current = ts;
@@ -160,11 +166,43 @@ const DriftWall = ({
         }
       }
 
-      rafRef.current = requestAnimationFrame(animate);
+      if (visibleRef.current && !document.hidden) {
+        rafRef.current = requestAnimationFrame(animate);
+      } else {
+        rafRef.current = null;
+      }
     };
 
-    rafRef.current = requestAnimationFrame(animate);
+    const startLoop = () => {
+      if (!rafRef.current && visibleRef.current && !document.hidden) {
+        lastTsRef.current = null;
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    const el = containerRef.current;
+    let io;
+    if (el && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          visibleRef.current = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            startLoop();
+          } else if (rafRef.current) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+        },
+        { rootMargin: '150px' }
+      );
+      io.observe(el);
+    } else {
+      visibleRef.current = true;
+      startLoop();
+    }
+
     return () => {
+      if (io) io.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTsRef.current = null;

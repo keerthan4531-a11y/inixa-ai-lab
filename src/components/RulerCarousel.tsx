@@ -199,6 +199,19 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
   const [isResetting, setIsResetting] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [isPlaying, setIsPlaying] = useState(autoScroll)
+  const [isVisible, setIsVisible] = useState(true)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "120px" }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   // Carousel layout metrics — dynamically scaled when compact
   const ITEM_WIDTH = compact ? 320 : 440
@@ -249,16 +262,16 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
     setActiveIndex((prev) => prev + 1)
   }, [isResetting])
 
-  // Continuous auto-scroll timer
+  // Continuous auto-scroll timer (paused when offscreen)
   useEffect(() => {
-    if (!isPlaying || isResetting || (pauseOnHover && isHovered)) return
+    if (!isPlaying || !isVisible || isResetting || (pauseOnHover && isHovered)) return
 
     const timer = setInterval(() => {
       setActiveIndex((prev) => prev + 1)
     }, autoScrollInterval)
 
     return () => clearInterval(timer)
-  }, [isPlaying, isResetting, pauseOnHover, isHovered, autoScrollInterval])
+  }, [isPlaying, isVisible, isResetting, pauseOnHover, isHovered, autoScrollInterval])
 
   // Infinite wrapping bounds checking
   useEffect(() => {
@@ -303,6 +316,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
 
   return (
     <div
+      ref={containerRef}
       className={`relative w-full overflow-hidden flex flex-col items-center justify-center text-white select-none ${
         compact ? "py-4 sm:py-6" : "py-20"
       } ${className}`}
@@ -489,7 +503,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
       {/* Active Pillar Detailed Spec Callout Card */}
       {currentItem.spec && (
         <div
-          className={`relative z-10 max-w-lg mx-auto px-4 py-2 rounded-xl border border-white/10 bg-[#040a18]/90 backdrop-blur-xl shadow-lg text-center transition-all duration-300 ${
+          className={`relative z-10 max-w-lg mx-auto px-4 py-2 rounded-xl border border-white/10 bg-[#040a18]/95 shadow-lg text-center transition-all duration-300 ${
             compact ? "mb-2" : "mb-4"
           }`}
         >

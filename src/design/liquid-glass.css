@@ -366,8 +366,8 @@
     rgba(255, 255, 255, 0.02) 40%,
     rgba(6, 13, 28, 0.82) 85%
   );
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 2.5px solid #ffffff;
   border-radius: 28px;
   box-shadow: 
@@ -421,8 +421,6 @@
   cursor: pointer;
   border: 2px solid #ffffff;
   text-decoration: none;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
   transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1),
               box-shadow 0.18s cubic-bezier(0.3, 1.4, 0.5, 1),
               filter 0.2s ease;

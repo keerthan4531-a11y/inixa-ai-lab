@@ -328,8 +328,13 @@ const FlexCarousel = ({
     engineRef.current?.wake();
   });
 
+  const lastLoadedKeyRef = useRef('');
+
   useEffect(() => {
-    engineRef.current?.setItems(itemsRef.current);
+    if (!engineRef.current) return;
+    if (lastLoadedKeyRef.current === itemsKey) return;
+    lastLoadedKeyRef.current = itemsKey;
+    engineRef.current.setItems(itemsRef.current);
   }, [itemsKey]);
 
   useEffect(() => {
@@ -460,6 +465,14 @@ const FlexCarousel = ({
     const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
     let instances = [];
 
+    const probeCanvas = document.createElement('canvas');
+    probeCanvas.width = 8;
+    probeCanvas.height = 8;
+    const probeCtx = probeCanvas.getContext('2d', { willReadFrequently: true });
+
+    const resizeCanvas = document.createElement('canvas');
+    const resizeCtx = resizeCanvas.getContext('2d');
+
     const loadSlot = (item, index) => {
       const texture = new Texture(gl, {
         generateMipmaps: true,
@@ -484,18 +497,32 @@ const FlexCarousel = ({
       image.decoding = 'async';
       image.onload = () => {
         if (!alive || !slots.includes(slot)) return;
-        texture.image = image;
+        const nw = image.naturalWidth || 1;
+        const nh = image.naturalHeight || 1;
+        slot.image = [nw, nh];
+        slot.aspect = nw / nh;
+
+        // Downscale oversized mobile screenshots (e.g. 1080x2400 -> max 640px height)
+        // before WebGL texImage2D + mipmap generation to prevent VRAM/CPU spikes.
+        const maxDim = 640;
+        if (resizeCtx && (nw > maxDim || nh > maxDim)) {
+          const scale = maxDim / Math.max(nw, nh);
+          const tw = Math.max(1, Math.round(nw * scale));
+          const th = Math.max(1, Math.round(nh * scale));
+          resizeCanvas.width = tw;
+          resizeCanvas.height = th;
+          resizeCtx.drawImage(image, 0, 0, tw, th);
+          texture.image = resizeCanvas;
+        } else {
+          texture.image = image;
+        }
         texture.update();
-        slot.image = [image.naturalWidth || 1, image.naturalHeight || 1];
-        slot.aspect = slot.image[0] / slot.image[1];
+
         try {
-          const probe = document.createElement('canvas');
-          probe.width = 8;
-          probe.height = 8;
-          const ctx = probe.getContext('2d', { willReadFrequently: true });
-          if (ctx) {
-            ctx.drawImage(image, 0, 0, 8, 8);
-            const data = ctx.getImageData(0, 0, 8, 8).data;
+          if (probeCtx) {
+            probeCtx.clearRect(0, 0, 8, 8);
+            probeCtx.drawImage(image, 0, 0, 8, 8);
+            const data = probeCtx.getImageData(0, 0, 8, 8).data;
             const avg = [0, 0, 0];
             for (let i = 0; i < data.length; i += 4) {
               avg[0] += data[i];
@@ -517,8 +544,19 @@ const FlexCarousel = ({
         dirty = true;
         start();
       };
-      image.src = item.src;
+      // Stagger off-screen / high-index image fetches so initial page load stays 60fps+
+      let timerId = 0;
+      if (index < 10) {
+        image.src = item.src;
+      } else {
+        timerId = window.setTimeout(() => {
+          if (alive && slots.includes(slot)) {
+            image.src = item.src;
+          }
+        }, 120 + (index - 10) * 35);
+      }
       slot.dispose = () => {
+        if (timerId) window.clearTimeout(timerId);
         image.onload = null;
         image.onerror = null;
         gl.deleteTexture(texture.texture);
@@ -1209,6 +1247,7 @@ const FlexCarousel = ({
     };
 
     resize();
+    lastLoadedKeyRef.current = itemsRef.current.map(item => item.src).join('|');
     setItems(itemsRef.current);
 
     return () => {

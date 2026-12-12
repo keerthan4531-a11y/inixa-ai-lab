@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -98,7 +98,22 @@ function VelocityText({
   const reduceMotion = useReducedMotion();
 
   const copyRef = useRef(null);
+  const parallaxRef = useRef(null);
+  const visibleRef = useRef(true);
   const copyWidth = useElementWidth(copyRef);
+
+  useEffect(() => {
+    const el = parallaxRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const x = useTransform(baseX, v => {
     if (copyWidth === 0) return '0px';
@@ -111,7 +126,7 @@ function VelocityText({
   const drag = useRef({ active: false, pointerId: -1, lastX: 0, lastTime: 0, velocity: 0, travel: 0 });
 
   useAnimationFrame((t, delta) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !visibleRef.current || document.hidden) return;
 
     const grab = drag.current;
     const seconds = Math.min(delta, 64) / 1000;
@@ -231,6 +246,7 @@ function VelocityText({
 
   return (
     <div
+      ref={parallaxRef}
       className={parallaxClassName}
       style={{
         ...(draggable ? { cursor: 'grab', userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'pan-y' } : {}),

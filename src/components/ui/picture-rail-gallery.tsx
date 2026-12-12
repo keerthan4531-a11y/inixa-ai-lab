@@ -870,7 +870,7 @@ export function PictureRailGallery({
               {item.tag && (
                 <span
                   data-label
-                  className={`absolute whitespace-nowrap rounded-full border px-3 py-1 text-[10px] font-mono font-bold leading-none tabular-nums shadow-xl backdrop-blur-xl transition-all duration-300 ${
+                  className={`absolute whitespace-nowrap rounded-full border px-3 py-1 text-[10px] font-mono font-bold leading-none tabular-nums shadow-xl transition-all duration-300 ${
                     lit
                       ? "text-[#00ff87] border-emerald-400/50 bg-[#040a18]/95 shadow-[0_0_15px_rgba(0,255,135,0.25)] scale-105"
                       : "text-white/60 border-white/10 bg-[#040a18]/80"
