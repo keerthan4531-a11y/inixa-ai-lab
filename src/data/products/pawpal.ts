@@ -1,0 +1,70 @@
+import { Product } from '../../types/product'
+
+export const pawpal: Product = {
+  id: 'pawpal',
+  slug: 'pawpal',
+  name: 'PawPal',
+  brand: 'INIXA',
+  tagline: 'Doodle-First AI Agent & Multi-Model Chat App with MCP & Proxy Pool',
+  category: 'ai',
+  status: 'Production',
+  platform: 'Android 8.0+ (API 26+) | Universal',
+  badge: 'DOODLE AI AGENT',
+  accentColor: '#FF9F1C',
+  gradient: 'linear-gradient(135deg, #FF9F1C 0%, #FF2E63 100%)',
+  sourceDirectory: 'E:\\chat-UI',
+  packageId: 'com.chatapp.pawpal',
+  githubUrl: 'https://github.com/keerthan4531-a11y/inixa-ai-lab',
+  longDescription:
+    'PawPal is a Kotlin + Jetpack Compose Android AI agent with a hand-drawn Doodle UI starring Mochi the cat and Biscuit the dog, a multi-model streaming engine, an autonomous Plan-and-Execute + ReAct runtime, MCP tool connections, and a rotating proxy-pool rate limiter.',
+  detailedSummary:
+    'Built natively in Kotlin and Jetpack Compose, PawPal pairs expressive Canvas-drawn mascots (Mochi & Biscuit) with a production AI agent runtime. It streams token-by-token SSE responses and reasoning blocks from Gemini 3, Grok 4.1, DeepSeek R1/V4, Claude, GPT-4o, and GLM-5.3, connects to GitHub, Notion, Slack, Filesystem, and Email over JSON-RPC 2.0 MCP, enforces human-in-the-loop tool approval gates, and scales quota via a per-IP + HTTP/SOCKS5 proxy pool.',
+  techHighlights: [
+    'Doodle-First Compose UI: Canvas-drawn Mochi & Biscuit mascots reacting to every AI mood',
+    'Autonomous Agent Runtime: Plan-and-Execute + ReAct loop with hard step/time caps & approval gates',
+    'Native MCP Client (JSON-RPC 2.0): Streamable HTTP & stdio tools for GitHub, Notion, Slack, Email',
+    'Multi-Model SSE Streaming: Gemini 3, Grok 4.1, DeepSeek R1/V4, Claude Sonnet, GPT-4o & GLM-5.3',
+    'Working, Episodic & Semantic Memory + Deep Research mode with live web search citations',
+    'Proxy-Pool Rate Limiter: 50 msg/24h per IP + rotating OkHttp HTTP/SOCKS5 proxy lanes',
+  ],
+  features: [
+    {
+      id: 'feature-1',
+      title: 'Mochi & Biscuit Doodle Chat',
+      description: 'Hand-drawn mascots with blinking, tail wags, typing paws, and collapsible reasoning cards.',
+      icon: 'Sparkles',
+      screenshotKey: 'shot-1',
+      badge: 'DOODLE UI',
+    },
+    {
+      id: 'feature-2',
+      title: 'Agent Runtime & MCP Tools',
+      description: 'Reviewable execution plans, human-in-the-loop Approve/Nope gates, and JSON-RPC 2.0 MCP.',
+      icon: 'Cpu',
+      screenshotKey: 'shot-2',
+      badge: 'MCP PROTOCOL',
+    },
+    {
+      id: 'feature-3',
+      title: 'Multi-Model & Memory Picker',
+      description: 'Switch between Gemini 3, Grok 4.1, Claude, DeepSeek R1, and GPT-4o with episodic memory.',
+      icon: 'Layers',
+      screenshotKey: 'shot-3',
+      badge: 'MULTI-MODEL',
+    },
+    {
+      id: 'feature-4',
+      title: 'OkHttp Proxy-Pool Limiter',
+      description: 'Per-IP rolling 24h lanes with fastest-latency, round-robin, and least-used proxy rotation.',
+      icon: 'Shield',
+      screenshotKey: 'shot-4',
+      badge: 'PROXY POOL',
+    },
+  ],
+  specs: {
+    'Engine Version': 'v1.0.0 (Jetpack Compose + Kotlin 2.0)',
+    'Agent Runtime': 'Plan-and-Execute + ReAct + MCP JSON-RPC 2.0',
+    'Networking': 'OkHttp 4.12 SSE + HTTP/SOCKS5 Proxy Pool',
+    'Target OS': 'Android 8.0 (API 26) to Android 15 (API 35)',
+  },
+}

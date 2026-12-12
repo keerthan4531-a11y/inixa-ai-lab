@@ -10,6 +10,7 @@ import { liquidStream } from './liquid-stream'
 import { clipster } from './clipster'
 import { wikipediaInfopedia } from './wikipedia-infopedia'
 import { inixaAi } from './inixa-ai'
+import { pawpal } from './pawpal'
 
 export type { Product }
 
@@ -25,6 +26,7 @@ const rawProducts: Product[] = [
   clipster,
   wikipediaInfopedia,
   inixaAi,
+  pawpal,
 ]
 
 export const ALL_PRODUCTS: Product[] = rawProducts.map((p) => {
@@ -64,4 +66,5 @@ export {
   clipster,
   wikipediaInfopedia,
   inixaAi,
+  pawpal,
 }

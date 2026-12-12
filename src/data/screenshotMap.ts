@@ -771,6 +771,40 @@ export const SCREENSHOT_MAP: Record<string, Record<string, ScreenshotMeta>> = {
       "whatItShows": "Precision Search & Filters",
       "altText": "Fast search with Videos, Shorts, Live, and Recently uploaded chips."
     }
+  },
+  "pawpal": {
+    "shot-1": {
+      "product": "pawpal",
+      "featureId": "shot-1",
+      "originalFile": "chat-mochi.jpg",
+      "assetPath": "/shots/pawpal/chat-mochi.jpg",
+      "whatItShows": "Mochi & Biscuit Doodle Chat",
+      "altText": "PawPal hand-drawn Doodle UI with Mochi cat mascot, streaming reasoning, and code blocks."
+    },
+    "shot-2": {
+      "product": "pawpal",
+      "featureId": "shot-2",
+      "originalFile": "agent-mcp.jpg",
+      "assetPath": "/shots/pawpal/agent-mcp.jpg",
+      "whatItShows": "Agent Runtime & MCP Tools",
+      "altText": "Plan-and-Execute agent step tracker, human-in-the-loop approval gate, and MCP servers."
+    },
+    "shot-3": {
+      "product": "pawpal",
+      "featureId": "shot-3",
+      "originalFile": "models-picker.jpg",
+      "assetPath": "/shots/pawpal/models-picker.jpg",
+      "whatItShows": "Multi-Model & Memory Picker",
+      "altText": "Model selector for Gemini 3, Grok 4.1, Claude, DeepSeek R1, and Biscuit memory."
+    },
+    "shot-4": {
+      "product": "pawpal",
+      "featureId": "shot-4",
+      "originalFile": "proxy-pool.jpg",
+      "assetPath": "/shots/pawpal/proxy-pool.jpg",
+      "whatItShows": "OkHttp Proxy-Pool Limiter",
+      "altText": "Rotating HTTP and SOCKS5 proxy lanes with per-IP 24h rolling quota."
+    }
   }
 }
 

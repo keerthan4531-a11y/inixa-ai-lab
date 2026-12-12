@@ -18,6 +18,7 @@ const ROW_1_PRODUCTS: ProductItem[] = [
   { name: 'Lumina Browser', version: 'v5.295.3', category: 'browser', accentColor: '#00ff87' },
   { name: 'Clipster', version: 'v2.0.0-stable', category: 'utility', accentColor: '#be185d' },
   { name: 'INIXA AI', version: 'v1.0.0', category: 'ai', accentColor: '#ec4899' },
+  { name: 'PawPal', version: 'v1.0.0', category: 'ai', accentColor: '#ff9f1c' },
 ];
 
 const ROW_2_PRODUCTS: ProductItem[] = [

@@ -344,6 +344,28 @@ export const APK_CATALOG: Record<string, ProductApk[]> = {
       ],
     },
   ],
+  'pawpal': [
+    {
+      version: 'v1.0.0',
+      versionCode: 1,
+      releaseDate: '2026-12-12',
+      fileName: 'pawpal-v1.0.0-universal.apk',
+      sizeBytes: 12802570,
+      sizeFormatted: '12.2 MB',
+      abi: 'Universal (ARM64, ARMv7, x86_64)',
+      minSdk: 26,
+      targetSdk: 35,
+      downloadPath: '/downloads/pawpal/pawpal-v1.0.0-universal.apk',
+      isLatest: true,
+      changelog: [
+        "Hand-drawn Jetpack Compose Doodle UI with Mochi the cat & Biscuit the dog",
+        "Plan-and-Execute + ReAct AI agent runtime with human-in-the-loop approval gates",
+        "JSON-RPC 2.0 MCP client with GitHub, Notion, Slack, Filesystem & Email presets",
+        "Multi-model SSE streaming (Gemini 3, Grok 4.1, DeepSeek R1/V4, Claude, GPT-4o)",
+        "Rotating OkHttp HTTP/SOCKS5 proxy-pool rate limiter with 50 msg/24h per lane",
+      ],
+    },
+  ],
 }
 
 export const ALL_VERIFIED_APKS: (ProductApk & { productId: string })[] = Object.entries(APK_CATALOG).flatMap(
@@ -373,6 +395,8 @@ export const ALL_APKS = ALL_VERIFIED_APKS.map((apk) => ({
       ? 'Infopedia (Wikipedia)'
       : apk.productId === 'inixa-ai'
       ? 'INIXA AI'
+      : apk.productId === 'pawpal'
+      ? 'PawPal'
       : apk.productId,
   fileSize: apk.sizeFormatted,
 }))

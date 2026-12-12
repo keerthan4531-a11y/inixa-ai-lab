@@ -18,6 +18,7 @@ const BEST_SHOWCASE_SHOT: Record<string, string> = {
   'beatbox-pro': 'shot-2',   // Hi-Res Now Playing (full playback UI, bitrate, album art)
   'beatbox-lite': 'shot-1',  // Compact Playlist & Track Hub (100% active screen coverage)
   'inixa-ai': 'shot-1',      // AI Chat Interface
+  'pawpal': 'shot-1',        // Mochi & Biscuit Doodle Chat
   'liquid-stream': 'shot-1', // Live Stream Hub (edge-to-edge high-def channels)
   'mytube': 'shot-1',        // Trending Feed & Home (clean zero-ad algorithmic feed)
   'mytube-2': 'shot-3',      // MeeTune Player & Synced Lyrics

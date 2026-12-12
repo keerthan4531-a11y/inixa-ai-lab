@@ -36,7 +36,8 @@ const PRODUCT_COVERS: Record<string, string> = {
   'liquid-stream': '/shots/liquid-streaming/42ef5c25-7aac-48ce-80d0-606989fba156.jpg',
   'clipster': '/shots/clipster/089378e2-9f36-4469-9b1f-bb71b23e803d.jpg',
   'wikipedia-app': '/shots/wikipedia-app/1_en-US.png',
-  'inixa-ai': '/shots/inixa-ai/image.png'
+  'inixa-ai': '/shots/inixa-ai/image.png',
+  'pawpal': '/shots/pawpal/chat-mochi.jpg'
 }
 
 /** 9 Flagship Products formatted for the interactive PictureRailGallery (Hanging Smartphones) */
@@ -229,6 +230,25 @@ const FLAGSHIP_RAIL_ITEMS: PictureRailItem[] = [
       'Air-Gapped Local LLM & Multi-Agent Matrix',
       'Private Hardware Memory Containment',
       'Direct Snapdragon NPU & GPU Acceleration'
+    ]
+  },
+  {
+    id: 'pawpal',
+    title: 'PawPal',
+    artist: 'Doodle AI Agent & MCP Client',
+    year: 'v1.0.0',
+    image: PRODUCT_COVERS['pawpal'],
+    aspect: 0.48,
+    frame: 'black',
+    mat: false,
+    drop: 0.01,
+    tag: 'v1.0.0 • 12.2 MB',
+    apkUrl: '/downloads/pawpal/pawpal-v1.0.0-universal.apk',
+    details: [
+      'com.chatapp.pawpal',
+      'Mochi & Biscuit Canvas Doodle UI',
+      'Plan-and-Execute + ReAct + MCP Tools',
+      'Rotating OkHttp Proxy-Pool Limiter'
     ]
   }
 ]
