@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /developer
+Disallow: /admin
+
+Sitemap: https://inixalab.vercel.app/sitemap.xml

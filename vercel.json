@@ -42,7 +42,7 @@
       "destination": "/api/:match*"
     },
     {
-      "source": "/((?!api/|downloads/|apks/|media/|shots/|assets/|team/|.*\\.(?:apk|mp4|jpg|jpeg|png|svg|webp|webm|ico|json|css|js)).*)",
+      "source": "/((?!api/|downloads/|apks/|media/|shots/|assets/|team/|.*\\.(?:apk|mp4|jpg|jpeg|png|svg|webp|webm|ico|json|css|js|txt|xml)).*)",
       "destination": "/index.html"
     }
   ]

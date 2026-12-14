@@ -3,6 +3,7 @@ import { HeroSection } from '../sections/home/HeroSection'
 import { ProductMarquee } from '../sections/home/ProductMarquee'
 import { LabsGridSection } from '../sections/home/LabsGridSection'
 import { ServicesSection } from '../sections/home/ServicesSection'
+import { TractionRoadmapSection } from '../sections/home/TractionRoadmapSection'
 import { Hardware3DSection } from '../sections/home/Hardware3DSection'
 import { GallerySection } from '../sections/home/GallerySection'
 import DriftWall from '../components/DriftWall'
@@ -363,6 +364,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
           </div>
         </div>
       </section>
+
+      {/* 6.5 Traction, Community, Roadmap & Careers */}
+      <TractionRoadmapSection />
 
       {/* 7. React Bits 3D DriftWall Showcase — Living Ecosystem Horizon */}
       <section className="relative py-16 overflow-hidden border-t-2 border-dashed border-white/20 bg-[#020612] w-full max-w-[100vw]">
