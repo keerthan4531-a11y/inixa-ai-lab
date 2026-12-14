@@ -340,7 +340,7 @@ export const AboutPage: React.FC = () => {
           <div className="flex items-center justify-center gap-6 -mb-2 relative z-20 pointer-events-auto">
             <DoodleBird pose="singing" size={48} speech="Meet the minds behind INIXA! ♪" speechAlign="top" />
             <DoodleCat pose="sitting" size={56} speech="All code audited & signed! 🐾" speechAlign="top" />
-            <DoodlePenguin pose="waddling" size={50} speech="4 Engineers • 15 APKs 🐧" speechAlign="top" />
+            <DoodlePenguin pose="waddling" size={50} speech="7 Engineers • 17+ APKs 🐧" speechAlign="top" />
           </div>
 
           {/* Stamped Tagline Badge */}

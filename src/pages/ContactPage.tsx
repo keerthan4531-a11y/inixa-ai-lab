@@ -386,7 +386,7 @@ export const ContactPage: React.FC = () => {
                   <h3 className="font-black text-white text-lg">Core Lab Roster</h3>
                 </div>
                 <span className="doodle-stamp px-2.5 py-0.5 rounded-full text-[10px] bg-[#ffd23f] text-black">
-                  4 ARCHITECTS
+                  7 ARCHITECTS
                 </span>
               </div>
 
@@ -410,6 +410,18 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-center justify-between text-xs font-mono p-2 rounded-xl bg-[#060e24] border border-white/20">
                   <span className="font-bold text-white">Poobathi Rajan M</span>
                   <span className="text-pink-400">Software Systems</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-mono p-2 rounded-xl bg-[#060e24] border border-white/20">
+                  <span className="font-bold text-white">Gobi Pandi (@gobipandi2006-afk)</span>
+                  <span className="text-[#00d2ff]">Full Stack &amp; Mobile</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-mono p-2 rounded-xl bg-[#060e24] border border-white/20">
+                  <span className="font-bold text-white">Gowthaman N (@gowthamann45)</span>
+                  <span className="text-[#ffd23f]">Backend &amp; Apps</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-mono p-2 rounded-xl bg-[#060e24] border border-white/20">
+                  <span className="font-bold text-white">Praveen (@Riopraveen)</span>
+                  <span className="text-[#00ff87]">Frontend &amp; UI</span>
                 </div>
               </div>
 
