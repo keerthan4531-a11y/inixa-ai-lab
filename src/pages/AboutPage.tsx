@@ -699,6 +699,143 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
 
+            {/* Complete 11-App Free Ecosystem Directory */}
+            <div>
+              <div className="text-center mb-10">
+                <span className="doodle-stamp px-3 py-1 rounded-full text-xs bg-[#00d2ff] text-[#020612] shadow-[2px_2px_0_#be185d]">
+                  COMPLETE FREE ECOSYSTEM • 11 APPS
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black text-white mt-3">
+                  Every Flagship We Built &amp; Shipped
+                </h2>
+                <p className="text-sm text-neutral-300 mt-2 font-medium max-w-2xl mx-auto">
+                  Every product below is engineered in-house by our crew and released completely free with zero trackers.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { id: 'beatbox-ultra', name: 'BeatBox Ultra', tag: 'AUDIO • HAZE GLASS', desc: 'Flagship Liquid Glass audiophile player with 120Hz shaders and lossless FLAC.' },
+                  { id: 'beatbox-pro', name: 'BeatBox Pro', tag: 'AUDIO • 32-BIT DSP', desc: 'Direct ALSA / USB DAC workstation with 31-band parametric EQ & lyric sync.' },
+                  { id: 'beatbox-lite', name: 'BeatBox Lite', tag: 'AUDIO • 10.9 MB', desc: 'Featherweight sub-15MB Kotlin audio & cinema player for instant offline playback.' },
+                  { id: 'mytube-2', name: 'MyTube 2.0 (MeeTube)', tag: 'VIDEO + AI KARAOKE', desc: 'Ad-free 4K Media3 YouTube + MeeTune music mode, AI vocal removal & MIT KEMAR spatial.' },
+                  { id: 'mytube', name: 'MyTube', tag: 'VIDEO • PIPED', desc: 'Privacy-first decentralized YouTube client with SponsorBlock & background PIP.' },
+                  { id: 'pawpal', name: 'PawPal', tag: 'DOODLE AI AGENT', desc: 'Mochi & Biscuit Compose UI with Plan-and-Execute ReAct agent, MCP tools & proxy pool.' },
+                  { id: 'inixa-ai', name: 'INIXA AI', tag: 'LOCAL NEURAL', desc: 'Air-gapped multi-agent LLM sandbox with grounded RAG and hardware containment.' },
+                  { id: 'lumina', name: 'Lumina Browser', tag: 'PRIVACY • TOR', desc: 'Hardened mobile browser with one-tap RAM session wipe and zero telemetry.' },
+                  { id: 'liquid-stream', name: 'Liquid Stream', tag: '4K BROADCAST', desc: 'Edge HLS ultra-low latency cinema & live streaming hub with gesture dials.' },
+                  { id: 'clipster', name: 'Clipster', tag: 'STUDIO UTILITY', desc: 'Multi-thread media fetcher, ringtone slicer, and lossless sample transcoder.' },
+                  { id: 'wikipedia-app', name: 'Infopedia Alpha', tag: 'OFFLINE KNOWLEDGE', desc: 'ZIM-compressed offline encyclopedia with grounded local AI research citations.' },
+                ].map((app) => (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => navigate(`/product/${app.id}`)}
+                    className="doodle-card rounded-[22px] p-5 text-left border-2 border-white shadow-[4px_4px_0_#be185d] hover:shadow-[6px_6px_0_#00ff87] transition-all cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-black text-white text-base">{app.name}</span>
+                      <span className="text-[10px] font-mono font-black text-[#00ff87] px-2 py-0.5 rounded-full bg-[#060e24] border border-white/30">
+                        {app.tag}
+                      </span>
+                    </div>
+                    <p className="text-xs text-neutral-300 font-medium leading-relaxed">
+                      {app.desc}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Why Clients Choose INIXA + 4-Step Delivery Process */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-6 doodle-card rounded-[28px] p-7 sm:p-8 border-2 border-white shadow-[6px_6px_0_#00ff87] space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-black uppercase text-[#00ff87]">
+                  <span>WHY INIXA IS LOWEST COST IN THE MARKET</span>
+                </div>
+                <h3 className="text-2xl font-black text-white">
+                  Zero Middlemen. Direct Engineer Pricing.
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 font-medium leading-relaxed">
+                  Traditional software agencies charge 3x–5x markups for sales teams, project managers, and office overhead. At INIXA, you work directly with the 7 engineers writing your code.
+                </p>
+                <div className="space-y-2.5 text-xs font-mono">
+                  <div className="p-3 rounded-xl bg-[#060e24] border border-white/20 flex items-center justify-between">
+                    <span className="text-neutral-300">Agency Markups &amp; Retainers</span>
+                    <span className="text-[#00ff87] font-black">0% (Eliminated)</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#060e24] border border-white/20 flex items-center justify-between">
+                    <span className="text-neutral-300">Source Code &amp; Repo Ownership</span>
+                    <span className="text-[#00ff87] font-black">100% Client Owned</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#060e24] border border-white/20 flex items-center justify-between">
+                    <span className="text-neutral-300">Quote Turnaround</span>
+                    <span className="text-[#ffd23f] font-black">Within 24 Hours</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 doodle-card rounded-[28px] p-7 sm:p-8 border-2 border-white shadow-[6px_6px_0_#be185d] space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-black uppercase text-[#ec4899]">
+                  <span>4-STEP CLIENT BUILD PIPELINE</span>
+                </div>
+                <h3 className="text-2xl font-black text-white">
+                  From Idea to Live Launch
+                </h3>
+                <div className="space-y-3 text-xs sm:text-sm">
+                  {[
+                    { step: '01', title: 'Idea & Free Quote', desc: 'Share your website, Android app, or AI requirement via inixa.official@gmail.com or /contact.' },
+                    { step: '02', title: 'Rapid UI Prototype', desc: 'We craft a fast, modern layout (Liquid Glass, Doodle, or Clean SaaS) tailored to your brand.' },
+                    { step: '03', title: 'Full-Stack / Native Build', desc: 'Clean Kotlin, React, Node.js, or AI/MCP engineering tested on real devices.' },
+                    { step: '04', title: 'Deploy & Handover', desc: 'Live deployment on Vercel/Play Store with complete GitHub source code handover.' },
+                  ].map((s) => (
+                    <div key={s.step} className="flex items-start gap-3 p-3 rounded-xl bg-[#060e24] border border-white/15">
+                      <span className="font-mono font-black text-[#00ff87] shrink-0">{s.step}</span>
+                      <div>
+                        <div className="font-black text-white">{s.title}</div>
+                        <div className="text-xs text-neutral-300 font-medium mt-0.5">{s.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Startup Journey & Milestones */}
+            <div className="doodle-card rounded-[32px] p-7 sm:p-10 border-2 border-white shadow-[6px_6px_0_#ffd23f]">
+              <div className="text-center mb-8">
+                <span className="doodle-stamp px-3 py-1 rounded-full text-xs bg-[#ffd23f] text-[#020612]">
+                  STARTUP TIMELINE • 2025 – 2027
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-black text-white mt-3">
+                  The INIXA Evolution
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="p-5 rounded-2xl bg-[#060e24] border-2 border-white/25 space-y-2">
+                  <div className="font-mono text-xs font-black text-[#00ff87]">PHASE 1 • 2025</div>
+                  <div className="font-black text-white text-lg">Audio &amp; Native Roots</div>
+                  <p className="text-xs text-neutral-300 font-medium leading-relaxed">
+                    Started building bit-perfect Android music workstations (BeatBox Lite, Pro &amp; Ultra) and privacy utilities with zero telemetry.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-[#060e24] border-2 border-white/25 space-y-2">
+                  <div className="font-mono text-xs font-black text-[#00d2ff]">PHASE 2 • 2026 (NOW)</div>
+                  <div className="font-black text-white text-lg">11 Apps + Client Studio</div>
+                  <p className="text-xs text-neutral-300 font-medium leading-relaxed">
+                    Expanded to 7 core engineers, launched MyTube 2.0 &amp; PawPal AI Agent, and opened INIXA&apos;s lowest-cost client web &amp; app studio.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-[#060e24] border-2 border-white/25 space-y-2">
+                  <div className="font-mono text-xs font-black text-[#ec4899]">PHASE 3 • 2027</div>
+                  <div className="font-black text-white text-lg">Open Ecosystem &amp; Edge AI</div>
+                  <p className="text-xs text-neutral-300 font-medium leading-relaxed">
+                    Open-sourcing Liquid Glass UI kits, on-device GGUF inference, TV/Auto sync, and scaling global client software delivery.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Core 4 Pillars Grid */}
             <div>
               <div className="text-center mb-10">
