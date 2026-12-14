@@ -7,10 +7,10 @@ import { DoodleCrewFooter } from './DoodleCrewFooter'
 export const InixaFooter: React.FC = () => {
   return (
     <DoodleCrewFooter
-      wordmark="INIXA LAB"
-      brand="INIXA LABS"
-      blurb="Building tactile liquid-glass Android flagships with bit-perfect audio, 120Hz optics, and zero telemetry. Real software on real hardware."
-      tagline="Liquid glass optics & audiophile bit-perfect flagships for Android."
+      wordmark="INIXA"
+      brand="INIXA"
+      blurb="Creative Ideas meets Clean Technology — Product & Service startup shipping free zero-telemetry apps and lowest-cost custom websites & mobile apps."
+      tagline="Creative Ideas meets Clean Technology • inixa.official@gmail.com"
       preset="inixa"
       height="720px"
     />

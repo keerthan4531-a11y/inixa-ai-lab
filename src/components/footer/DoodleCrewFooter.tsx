@@ -240,12 +240,14 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Laboratory",
+    title: "Connect",
     links: [
-      { label: "Manifesto & Philosophy", href: "/about" },
-      { label: "Engineering Dispatch", href: "/contact" },
-      { label: "Support & Docs", href: "/support" },
-      { label: "GitHub Releases", href: "https://github.com/keerthan4531-a11y/inixa-ai-lab" },
+      { label: "inixa.official@gmail.com", href: "mailto:inixa.official@gmail.com" },
+      { label: "GitHub (@inixa-official)", href: "https://github.com/inixa-official" },
+      { label: "LinkedIn (INIXA)", href: "https://www.linkedin.com/in/inixa-org-436107456" },
+      { label: "Instagram (@inixa.official)", href: "https://www.instagram.com/inixa.official/" },
+      { label: "Team & Manifesto", href: "/about" },
+      { label: "Client Quote / Contact", href: "/contact" },
     ],
   },
 ]

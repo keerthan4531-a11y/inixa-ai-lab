@@ -111,11 +111,11 @@ const HERO_SHOWCASE_ITEMS: DepthCarouselItem[] = [
 ]
 
 const HERO_TYPED_PARAGRAPHS = [
-  'Nine native applications — audiophile bit-perfect players, an autonomous AI sandbox, a hardened privacy browser, and zero-ad stream extractors. Real software, captured on real hardware, with zero telemetry.',
+  'INIXA is a Product & Service tech startup — Creative Ideas meets Clean Technology. We ship 11+ free, zero-telemetry AI agents & Android apps, and build custom websites and mobile apps for clients at unbeatable market rates.',
+  'Need a website or mobile app for your business? Our engineering team builds production-ready web & Android apps at the lowest cost in the market — with zero compromise on speed or design.',
   'Hardware-calibrated audiophile architecture — direct bit-perfect ALSA and USB DAC streams, 31-band parametric equalizers, dynamic lyrics, and pristine local lossless reproduction.',
-  'Autonomous on-device neural sandbox — private air-gapped LLM inference, multi-agent workspaces, and grounded local knowledge with absolute hardware containment.',
-  'Hardened privacy browsers and bufferless stream extractors — zero third-party telemetry, ad-free streaming with background PIP playback, SponsorBlock automation, and clean media downloads.',
-  'Fifteen production APK releases compiled with verified SHA-256 signatures — engineered exclusively for physical Snapdragon and modern Android flagships with zero telemetry.'
+  'Autonomous on-device neural sandbox — private air-gapped LLM inference, multi-agent workspaces, MCP tool integrations, and grounded local knowledge with absolute hardware containment.',
+  '17+ production APK releases compiled with verified SHA-256 signatures — free for everyone, engineered for modern Android flagships with zero telemetry.'
 ]
 
 // Interactive Doodle Mascot Component
@@ -216,9 +216,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
   const currentItem = HERO_SHOWCASE_ITEMS[activeSlide] || HERO_SHOWCASE_ITEMS[0]
 
   const stats = [
-    { value: '9', label: 'Flagship apps', shadow: '#00ff87' },
-    { value: '15', label: 'Verified APKs', shadow: '#be185d' },
-    { value: String(ALL_AUDITED_SCREENSHOTS.length), label: 'Device screens', shadow: '#ffd23f' },
+    { value: '11+', label: 'Free flagship apps', shadow: '#00ff87' },
+    { value: '17+', label: 'Verified APKs', shadow: '#be185d' },
+    { value: 'Low Cost', label: 'Client web & apps', shadow: '#ffd23f' },
     { value: '0', label: 'Telemetry / trackers', shadow: '#00ff87' },
   ]
 
@@ -259,7 +259,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
             <DoodleIcon kind="bolt" size={13} />
             {textAnimEnabled ? (
               <DecryptedText
-                text="INIXA AI LABS • 2026 LIVING SKETCHBOOK"
+                text="INIXA • CREATIVE IDEAS MEETS CLEAN TECHNOLOGY"
                 animateOn="view"
                 speed={40}
                 maxIterations={10}
@@ -268,7 +268,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
               />
             ) : (
               <span className="tracking-widest uppercase font-mono text-[#00ff87]">
-                INIXA AI LABS • 2026 LIVING SKETCHBOOK
+                INIXA • CREATIVE IDEAS MEETS CLEAN TECHNOLOGY
               </span>
             )}
             <DoodleIcon kind="sparkle" size={13} />
@@ -287,7 +287,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
 
             {textAnimEnabled ? (
               <TechText
-                text="INIXA LAB"
+                text="INIXA"
                 fontWeight={700}
                 fontSize={100}
                 reveal="letter"
@@ -316,8 +316,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center px-2">
-                <h1 className="text-[clamp(1.75rem,6.5vw,5.5rem)] font-black tracking-tight text-white select-none leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] text-center">
-                  INIX<span className="text-[#00ff87]">A</span> LAB
+                <h1 className="text-[clamp(2rem,7vw,5.8rem)] font-black tracking-tight text-white select-none leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] text-center">
+                  INIX<span className="text-[#00ff87]">A</span>
                 </h1>
               </div>
             )}
@@ -350,7 +350,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
             <div className="relative inline-block mb-3 sm:mb-6">
               {textAnimEnabled ? (
                 <Shuffle
-                  text="Frontiers of AI & Liquid Glass Flagships"
+                  text="Free AI & Mobile Apps. Lowest-Cost Custom Builds."
                   tag="h2"
                   className="text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-white"
                   textAlign="inherit"
@@ -371,7 +371,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
                 />
               ) : (
                 <h2 className="text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-white">
-                  Frontiers of AI &amp; Liquid Glass Flagships
+                  Free AI &amp; Mobile Apps.{' '}
+                  <span className="text-[#00ff87]">Lowest-Cost</span> Custom Builds.
                 </h2>
               )}
               {/* Hand-drawn squiggly underline */}
@@ -427,7 +428,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
                     className="doodle-btn doodle-btn-green px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-black text-[#020612] cursor-pointer"
                   >
                     <DoodleIcon kind="sparkle" size={15} />
-                    <span>Explore 9 Products</span>
+                    <span>Explore Free Apps</span>
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </button>
                 </div>
@@ -436,11 +437,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
               <Magnet magnetStrength={0.18}>
                 <button
                   type="button"
-                  onClick={() => navigate('/downloads')}
-                  className="doodle-btn doodle-btn-outline px-4 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-black text-white hover:text-[#00ff87] cursor-pointer"
+                  onClick={() => navigate('/contact')}
+                  className="doodle-btn doodle-btn-pink px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-black text-white cursor-pointer"
                 >
                   <DoodleIcon kind="bolt" size={15} />
-                  <span>Download APKs</span>
+                  <span>Build Your App / Site</span>
+                </button>
+              </Magnet>
+
+              <Magnet magnetStrength={0.18}>
+                <button
+                  type="button"
+                  onClick={() => navigate('/downloads')}
+                  className="doodle-btn doodle-btn-outline px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-black text-white hover:text-[#00ff87] cursor-pointer"
+                >
+                  <span>APK Vault</span>
                 </button>
               </Magnet>
 

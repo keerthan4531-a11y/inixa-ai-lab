@@ -69,7 +69,7 @@ export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    category: 'Bug Telemetry',
+    category: 'Custom Client Website / App (Low-Cost Quote)',
     targetApp: 'BeatBox Ultra',
     androidVersion: 'Android 14 (API 34)',
     chipset: 'Qualcomm Snapdragon 8 Gen 3',
@@ -263,9 +263,12 @@ export const ContactPage: React.FC = () => {
               </p>
             </div>
             <div className="pt-3 border-t border-white/15">
-              <span className="text-[11px] font-mono font-bold text-[#00ff87]">
-                inixa.labs@gmail.com
-              </span>
+              <a
+                href="mailto:inixa.official@gmail.com"
+                className="text-[11px] font-mono font-bold text-[#00ff87] hover:underline"
+              >
+                inixa.official@gmail.com
+              </a>
             </div>
           </div>
 
@@ -337,14 +340,32 @@ export const ContactPage: React.FC = () => {
                 Inspect source repositories, submit pull requests, and contribute to RAG indexing or hardware shader algorithms across 23+ repos.
               </p>
             </div>
-            <div className="pt-3 border-t border-white/15">
+            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center gap-3">
               <a
-                href="https://github.com/keerthan4531-a11y"
+                href="https://github.com/inixa-official"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[11px] font-mono font-bold text-[#00d2ff] hover:underline flex items-center gap-1"
               >
-                <span>@keerthan4531-a11y</span>
+                <span>GitHub</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/inixa-org-436107456"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-mono font-bold text-[#00ff87] hover:underline flex items-center gap-1"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <a
+                href="https://www.instagram.com/inixa.official/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-mono font-bold text-[#ec4899] hover:underline flex items-center gap-1"
+              >
+                <span>Instagram</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -449,7 +470,7 @@ export const ContactPage: React.FC = () => {
                       setFormData({
                         name: '',
                         email: '',
-                        category: 'Bug Telemetry',
+                        category: 'Custom Client Website / App (Low-Cost Quote)',
                         targetApp: 'BeatBox Ultra',
                         androidVersion: 'Android 14 (API 34)',
                         chipset: 'Qualcomm Snapdragon 8 Gen 3',
@@ -484,6 +505,7 @@ export const ContactPage: React.FC = () => {
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {[
+                        'Custom Client Website / App (Low-Cost Quote)',
                         'Bug Telemetry',
                         'Architecture Inquiry',
                         'Audio DSP Pipeline',

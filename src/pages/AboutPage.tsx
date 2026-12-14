@@ -157,6 +157,66 @@ const ENGINEERS: EngineerProfile[] = [
     shadowColor: '#00ff87',
     mascotQuote: 'Laser focus on goals and rock-solid system stability!',
   },
+  {
+    id: 'gobipandi',
+    name: 'GOBI PANDI',
+    handle: 'gobipandi2006-afk',
+    githubUrl: 'https://github.com/gobipandi2006-afk',
+    role: 'Full Stack & Mobile Systems Engineer',
+    clearance: 'LEVEL 3 CORE',
+    badgeId: 'INIXA-ENG-005',
+    avatar: 'https://github.com/gobipandi2006-afk.png',
+    bio: 'Full Stack & Mobile developer crafting fast, affordable client websites, responsive UIs, and Android application integrations at INIXA.',
+    responsibilities: [
+      'Builds high-speed, low-cost custom client websites and web portals for startups and businesses.',
+      'Collaborates on Android feature modules, API integrations, and production deployments.',
+    ],
+    skills: ['Full Stack Web', 'React / TypeScript', 'Android Dev', 'REST APIs', 'UI Engineering'],
+    reposCount: 10,
+    accentColor: '#00d2ff',
+    shadowColor: '#be185d',
+    mascotQuote: 'Shipping clean websites & apps at unbeatable speed!',
+  },
+  {
+    id: 'gowthamann',
+    name: 'GOWTHAMAN N',
+    handle: 'gowthamann45',
+    githubUrl: 'https://github.com/gowthamann45',
+    role: 'Backend & Application Developer',
+    clearance: 'LEVEL 3 CORE',
+    badgeId: 'INIXA-ENG-006',
+    avatar: 'https://github.com/gowthamann45.png',
+    bio: 'Application & backend engineer focused on scalable service architectures, database pipelines, and reliable client product delivery.',
+    responsibilities: [
+      'Architects backend services, authentication flows, and deployment pipelines for INIXA client projects.',
+      'Maintains build reliability and cross-device testing across INIXA flagship releases.',
+    ],
+    skills: ['Backend Systems', 'Node.js / Python', 'Databases', 'Android Build', 'Cloud Deploy'],
+    reposCount: 9,
+    accentColor: '#ffd23f',
+    shadowColor: '#00ff87',
+    mascotQuote: 'Clean technology that scales for every client!',
+  },
+  {
+    id: 'riopraveen',
+    name: 'PRAVEEN (RIO)',
+    handle: 'Riopraveen',
+    githubUrl: 'https://github.com/Riopraveen',
+    role: 'Frontend & Creative UI Engineer',
+    clearance: 'LEVEL 3 CORE',
+    badgeId: 'INIXA-ENG-007',
+    avatar: 'https://github.com/Riopraveen.png',
+    bio: 'Creative UI & frontend engineer turning ideas into polished, interactive web experiences and mobile interfaces.',
+    responsibilities: [
+      'Designs and implements responsive, modern user interfaces for client websites and INIXA web portals.',
+      'Optimizes frontend performance, animations, and mobile-first layouts.',
+    ],
+    skills: ['Frontend UI', 'React', 'Tailwind CSS', 'Motion Design', 'Product Craft'],
+    reposCount: 8,
+    accentColor: '#00ff87',
+    shadowColor: '#be185d',
+    mascotQuote: 'Creative ideas meets clean technology!',
+  },
 ]
 
 // The 4 Core Engineering Pillars
@@ -287,7 +347,7 @@ export const AboutPage: React.FC = () => {
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border-2 border-white bg-[#040a18] shadow-[3px_3px_0_#be185d] -rotate-1 mb-5">
             <DoodleIcon kind="bolt" size={14} />
             <span className="text-xs font-mono font-black tracking-widest uppercase text-[#00ff87]">
-              INIXA AI LABS • THE LIVING MANIFESTO & CORE CREW
+              INIXA • CREATIVE IDEAS MEETS CLEAN TECHNOLOGY
             </span>
             <DoodleIcon kind="sparkle" size={14} />
           </div>
@@ -315,7 +375,7 @@ export const AboutPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl mx-auto font-medium mt-4 sm:mt-6 px-2 mb-6">
-            INIXA AI Labs was founded on a simple conviction: modern mobile software has become bloated, predatory, and visually stagnant. We build software that feels alive, respects privacy, and honors hardware.
+            INIXA is a Product &amp; Service tech startup built on one conviction: Creative Ideas meets Clean Technology. We release our own AI &amp; Android apps for free with zero telemetry, and build custom websites and mobile apps for clients at the lowest cost in the market.
           </p>
 
           {/* Watch 40s Launch Film Doodle Trigger Button */}
@@ -363,7 +423,7 @@ export const AboutPage: React.FC = () => {
               }`}
             >
               <Users className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-              <span>Core Engineers (4)</span>
+              <span>Core Engineers ({ENGINEERS.length})</span>
               <span className="w-2 h-2 rounded-full bg-[#be185d] animate-pulse" />
             </button>
           </div>
