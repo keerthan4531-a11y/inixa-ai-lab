@@ -596,19 +596,106 @@ export const AboutPage: React.FC = () => {
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-6">
-                The Philosophy of Tactile Physical Software
+                Creative Ideas meets Clean Technology
               </h2>
 
               <div className="space-y-4 text-sm sm:text-base text-neutral-200 leading-relaxed font-medium">
                 <p>
-                  In an era dominated by sanitized web-view wrappers, slow electron bundles, and aggressive data-harvesting SDKs, INIXA AI Labs reimagines mobile software as an optical, physical substance. We build instruments for users who care about bit-perfect fidelity, low-level execution speed, and absolute device ownership.
+                  <strong className="text-white">INIXA</strong> is a Product &amp; Service technology startup built by a 7-engineer crew on a clear conviction: modern software has become bloated, overpriced, and surveillance-driven. We build software that feels tactile, respects privacy, and runs at native speed.
                 </p>
                 <p>
-                  When you slide an equalizer knob in BeatBox Pro, the audio decodes directly into a 32-bit floating-point buffer without digital clipping. When you browse in Lumina Browser, every temporary tab memory is scorched cleanly without leaving cookies or telemetry footprints. When you converse with INIXA AI, quantized neural weights execute strictly on local Snapdragon silicon.
+                  On the <strong className="text-[#00ff87]">Product side</strong>, we engineer and release <strong className="text-white">11+ flagship Android apps and AI tools 100% free</strong> — including audiophile players (BeatBox Ultra, Pro &amp; Lite), next-gen YouTube &amp; AI Karaoke clients (MyTube 2.0 &amp; MyTube), an autonomous Doodle AI agent with MCP tools (PawPal), a hardened privacy browser (Lumina), and an air-gapped AI sandbox (INIXA AI).
                 </p>
                 <p>
-                  This isn&apos;t just visual polish — it is an architectural contract. We refuse app store surveillance gates, telemetry frameworks, and rent-seeking subscriptions. Every release is an independent binary compiled with verifiable cryptographic integrity.
+                  On the <strong className="text-[#ec4899]">Service side</strong>, we partner directly with startups, founders, and businesses to build <strong className="text-white">custom websites, web portals, native Android apps, and AI agents at the lowest cost in the market</strong> — with zero agency middlemen, full source ownership, and 24-hour engineer communication.
                 </p>
+                <p>
+                  Every public release is compiled as an independent, signed binary with published SHA-256 checksums, zero Google/Meta ad SDKs, and zero telemetry beacons.
+                </p>
+              </div>
+            </div>
+
+            {/* Dual Business Model: Free Products + Lowest-Cost Client Builds */}
+            <div>
+              <div className="text-center mb-10">
+                <span className="doodle-stamp px-3 py-1 rounded-full text-xs bg-[#00ff87] text-[#020612] shadow-[2px_2px_0_#be185d]">
+                  PRODUCT + SERVICE STARTUP MODEL
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black text-white mt-3">
+                  What We Do at INIXA
+                </h2>
+                <p className="text-sm text-neutral-300 mt-2 font-medium max-w-2xl mx-auto">
+                  Free open software for everyone. Unbeatable, lowest-market-rate custom engineering for clients.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="doodle-card rounded-[28px] p-7 border-2 border-white shadow-[6px_6px_0_#00ff87] space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="doodle-stamp text-[10px]">TRACK 01 • FREE FOREVER</span>
+                    <span className="font-mono text-xs font-black text-[#00ff87]">11+ APPS</span>
+                  </div>
+                  <h3 className="text-2xl font-black text-white">Free Flagship Apps &amp; AI Tools</h3>
+                  <p className="text-sm text-neutral-300 font-medium leading-relaxed">
+                    Every app in the INIXA catalog — BeatBox Ultra/Pro/Lite, MyTube 2.0, PawPal, INIXA AI, Lumina Browser, Liquid Stream, Clipster, and Infopedia — is free to download with zero ads and zero trackers.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 pt-2 text-xs font-mono text-neutral-200">
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• 32-bit Audiophile DSP</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• On-Device AI Karaoke</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• MCP Agent Runtime</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• SHA-256 Verified APKs</div>
+                  </div>
+                </div>
+
+                <div className="doodle-card rounded-[28px] p-7 border-2 border-white shadow-[6px_6px_0_#be185d] space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="doodle-stamp text-[10px] !border-[#ec4899] !text-[#ec4899]">TRACK 02 • LOWEST RATE</span>
+                    <span className="font-mono text-xs font-black text-[#ec4899]">CLIENT STUDIO</span>
+                  </div>
+                  <h3 className="text-2xl font-black text-white">Custom Websites, Apps &amp; AI Builds</h3>
+                  <p className="text-sm text-neutral-300 font-medium leading-relaxed">
+                    Need a modern website, Android app, or custom AI chatbot for your business? Our 7-engineer crew builds and ships production software faster and at a lower rate than anyone else in the market.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 pt-2 text-xs font-mono text-neutral-200">
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• React &amp; Next.js Web</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• Kotlin Android Apps</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• RAG &amp; MCP AI Bots</div>
+                    <div className="p-2.5 rounded-xl bg-[#060e24] border border-white/20">• Full Source Ownership</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Technology Stack Matrix */}
+            <div className="doodle-card rounded-[32px] p-7 sm:p-10 border-2 border-white shadow-[6px_6px_0_#00d2ff]">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                  <div className="text-xs font-mono font-black uppercase text-[#00d2ff] mb-1">
+                    OUR ENGINEERING STACK
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white">
+                    Clean Technology Under the Hood
+                  </h3>
+                </div>
+                <span className="doodle-stamp text-[10px]">PRODUCTION PROVEN</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs font-mono font-bold">
+                {[
+                  { name: 'Kotlin 2.1', sub: 'Native Android' },
+                  { name: 'Jetpack Compose', sub: '120Hz Doodle UI' },
+                  { name: 'React & Vite', sub: 'Web & Portals' },
+                  { name: 'Three.js / WebGL', sub: 'Liquid Glass 3D' },
+                  { name: 'Media3 / ExoPlayer', sub: 'Bit-Perfect Audio' },
+                  { name: 'MCP & Local LLMs', sub: 'Agentic AI' },
+                ].map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="p-3.5 rounded-2xl bg-[#060e24] border border-white/25 text-center"
+                  >
+                    <div className="text-white font-black">{tech.name}</div>
+                    <div className="text-[10px] text-[#00ff87] mt-1">{tech.sub}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -688,21 +775,21 @@ export const AboutPage: React.FC = () => {
             <div className="doodle-card rounded-[32px] p-8 sm:p-10 border-2 border-white shadow-[6px_6px_0_#be185d]">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
                 <div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#00ff87]">9</div>
+                  <div className="text-4xl sm:text-5xl font-black text-[#00ff87]">11+</div>
                   <div className="text-xs uppercase tracking-wider text-neutral-300 font-black font-mono mt-1">
                     Flagship Apps
                   </div>
                 </div>
                 <div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#be185d]">15</div>
+                  <div className="text-4xl sm:text-5xl font-black text-[#be185d]">17+</div>
                   <div className="text-xs uppercase tracking-wider text-neutral-300 font-black font-mono mt-1">
                     Verified APKs
                   </div>
                 </div>
                 <div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#ffd23f]">56</div>
+                  <div className="text-4xl sm:text-5xl font-black text-[#ffd23f]">7</div>
                   <div className="text-xs uppercase tracking-wider text-neutral-300 font-black font-mono mt-1">
-                    Audited Screens
+                    Core Engineers
                   </div>
                 </div>
                 <div>
@@ -726,7 +813,7 @@ export const AboutPage: React.FC = () => {
                   className="doodle-btn doodle-btn-green px-8 py-3.5 text-sm font-black text-[#020612]"
                 >
                   <DoodleIcon kind="sparkle" size={17} />
-                  <span>Explore 9 Products</span>
+                  <span>Explore 11+ Products</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -736,7 +823,15 @@ export const AboutPage: React.FC = () => {
                   className="doodle-btn doodle-btn-outline px-8 py-3.5 text-sm font-black text-white hover:text-[#00ff87]"
                 >
                   <DoodleIcon kind="bolt" size={17} />
-                  <span>Direct Binary Vault (15 APKs)</span>
+                  <span>Direct Binary Vault (17+ APKs)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
+                  className="doodle-btn doodle-btn-pink px-7 py-3.5 text-sm font-black text-white"
+                >
+                  <span>Work With Us / Quote</span>
                 </button>
 
                 <button
@@ -745,7 +840,7 @@ export const AboutPage: React.FC = () => {
                   className="doodle-btn doodle-btn-outline px-6 py-3.5 text-xs font-black text-neutral-300 hover:text-white"
                 >
                   <Users className="w-4 h-4 text-[#00ff87]" />
-                  <span>Meet the 4 Engineers</span>
+                  <span>Meet the {ENGINEERS.length} Engineers</span>
                 </button>
               </div>
             </div>
