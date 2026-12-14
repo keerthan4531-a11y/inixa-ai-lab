@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react'
 import { HeroSection } from '../sections/home/HeroSection'
 import { ProductMarquee } from '../sections/home/ProductMarquee'
 import { LabsGridSection } from '../sections/home/LabsGridSection'
+import { ServicesSection } from '../sections/home/ServicesSection'
 import { Hardware3DSection } from '../sections/home/Hardware3DSection'
 import { GallerySection } from '../sections/home/GallerySection'
 import DriftWall from '../components/DriftWall'
@@ -267,8 +268,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
       {/* 2. Interactive Marquee */}
       <ProductMarquee />
 
-      {/* 3. Labs Grid Section (9 Real Products with Genuine Screenshots) */}
+      {/* 3. Labs Grid Section (Flagship Free Products) */}
       <LabsGridSection />
+
+      {/* 3.5 Solutions / Work With Us (B2B & Client Builds) */}
+      <ServicesSection />
 
       {/* 4. Real 3D Hardware Showcase */}
       <Hardware3DSection />
