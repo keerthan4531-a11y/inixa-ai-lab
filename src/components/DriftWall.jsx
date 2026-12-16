@@ -58,6 +58,7 @@ const DriftWall = ({
   const wallHoveredRef = useRef(false);
   const pointerRef = useRef({ x: 0, y: 0 });
   const pointerDampedRef = useRef({ x: 0, y: 0 });
+  const planeAppliedRef = useRef(false);
   const lastTsRef = useRef(null);
 
   const [containerHeight, setContainerHeight] = useState(600);
@@ -136,10 +137,15 @@ const DriftWall = ({
       const maxTilt = parallax * 8;
       const targetX = pointerRef.current.x * maxTilt;
       const targetY = -pointerRef.current.y * maxTilt;
-      const damp = 1 - Math.exp(-dt / 0.12);
-      pointerDampedRef.current.x += (targetX - pointerDampedRef.current.x) * damp;
-      pointerDampedRef.current.y += (targetY - pointerDampedRef.current.y) * damp;
-      applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
+      const dxTilt = targetX - pointerDampedRef.current.x;
+      const dyTilt = targetY - pointerDampedRef.current.y;
+      if (!planeAppliedRef.current || Math.abs(dxTilt) > 0.002 || Math.abs(dyTilt) > 0.002) {
+        const damp = 1 - Math.exp(-dt / 0.12);
+        pointerDampedRef.current.x += dxTilt * damp;
+        pointerDampedRef.current.y += dyTilt * damp;
+        applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
+        planeAppliedRef.current = true;
+      }
 
       if (!reduced) {
         for (let c = 0; c < trackRefs.current.length; c++) {
@@ -230,8 +236,8 @@ const DriftWall = ({
           y: (e.clientY - rect.top) / rect.height - 0.5
         };
       }
-      const hit = document.elementFromPoint(e.clientX, e.clientY);
-      const tile = hit && hit.closest ? hit.closest('[data-tile-id]') : null;
+      const target = e.target;
+      const tile = target && target.closest ? target.closest('[data-tile-id]') : null;
       if (!tile) return;
       const id = tile.dataset.tileId;
       if (id === activeIdRef.current) return;
@@ -276,7 +282,7 @@ const DriftWall = ({
         <img
           src={item.image ? encodeURI(item.image) : item.image}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           draggable={false}
           onError={e => {

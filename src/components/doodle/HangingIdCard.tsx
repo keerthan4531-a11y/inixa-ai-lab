@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { ExternalLink, ShieldCheck, Sparkles, QrCode, Cpu } from 'lucide-react'
+import { InixaBrandMark } from '../brand/InixaBrandMark'
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -79,13 +80,10 @@ export const HangingIdCard: React.FC<HangingIdCardProps> = ({ engineer }) => {
         {/* Lanyard Hole Punch Slot */}
         <div className="w-12 h-2.5 mx-auto -mt-2 mb-3 rounded-full bg-[#020612] border-2 border-white/60 shadow-inner" />
 
-        {/* Top Header Row: INIXA Badge & Clearance */}
+        {/* Top Header Row: Official INIXA Emblem & Clearance */}
         <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-dashed border-white/20">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="w-2 h-2 rounded-full animate-ping"
-              style={{ backgroundColor: engineer.accentColor }}
-            />
+          <div className="flex items-center gap-2">
+            <InixaBrandMark variant="mini" size={20} />
             <span className="text-[10px] font-mono font-black uppercase tracking-wider text-white">
               INIXA CORE ENG
             </span>

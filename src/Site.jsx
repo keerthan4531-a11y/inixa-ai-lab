@@ -74,34 +74,34 @@ export default function Site() {
 
   // Update document title and OpenGraph metadata
   useEffect(() => {
-    let title = 'INIXA LABS — Frontiers of AI & Flagship Mobile Software'
+    let title = 'INIXA-Official — Creative Ideas Meets Clean Technology'
     let description =
-      'Showcase of the INIXA mobile software ecosystem: Beat Box Ultra, INIXA AI, Lumina Browser, Liquid Stream, Clipster, and My Tube. Liquid Glass design language and zero tracking.'
+      'INIXA-Official — Creative Ideas Meets Clean Technology. Free zero-telemetry AI agents & Android apps, plus custom websites & mobile apps at the lowest market cost.'
 
     if (isProductDetail && allProductsMap[activeProductId]) {
       const prod = allProductsMap[activeProductId]
-      title = `${prod.name} — ${prod.tagline} | INIXA LABS`
+      title = `INIXA-Official — ${prod.name} (${prod.tagline})`
       description = prod.description || prod.longDescription
     } else if (isProducts) {
-      title = 'Software Ecosystem & Catalog — INIXA LABS'
-      description = 'Complete directory of flagship mobile applications engineered by INIXA AI Labs.'
+      title = 'INIXA-Official — Software Ecosystem & Catalog'
+      description = 'Complete directory of flagship mobile applications and AI agents engineered by INIXA-Official.'
     } else if (isDownloads) {
-      title = 'Direct APK Release Vault (15 Verified Builds) — INIXA LABS'
+      title = 'INIXA-Official — Direct APK Release Vault'
       description =
         'Direct cryptographic downloads for all INIXA Android packages with SHA-256 integrity verification.'
     } else if (isAbout) {
-      title = 'Manifesto & Liquid Glass Philosophy — INIXA LABS'
-      description = 'Our engineering creed: physical tactile instruments, zero telemetry, and 120Hz liquid glass optics.'
+      title = 'INIXA-Official — Manifesto & Engineering Team'
+      description = 'Creative Ideas meets Clean Technology — meet the 7 INIXA engineers building free open apps and low-cost client software.'
     } else if (isDeveloper) {
-      title = 'Developer Portal & Collaborator Studio — INIXA LABS'
+      title = 'INIXA-Official — Developer Portal & Studio'
       description = 'Core developer gate for binary distribution and ecosystem application launches.'
     } else if (isContact) {
-      title = 'Contact & Engineering Dispatch — INIXA LABS'
-      description = 'Bug reports, crash telemetry, and direct laboratory inquiries.'
+      title = 'INIXA-Official — Contact & Engineering Dispatch'
+      description = 'Custom website & app quotes, bug reports, and direct laboratory inquiries.'
     } else if (isSupport) {
-      title = 'Documentation & Support — INIXA LABS'
+      title = 'INIXA-Official — Documentation & Support'
     } else if (isRelease) {
-      title = `Beat Box Ultra ${release.version} Release Notes — INIXA LABS`
+      title = `INIXA-Official — BeatBox Ultra ${release.version} Release Notes`
       description = release.dek
     }
 

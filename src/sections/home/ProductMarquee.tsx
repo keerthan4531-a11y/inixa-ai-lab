@@ -108,7 +108,7 @@ export const ProductMarquee: React.FC = () => {
           pauseOnHover
           fadeEdges
           gap={20}
-          numCopies={4}
+          numCopies={3}
           damping={40}
           stiffness={300}
           parallaxClassName="parallax py-1"

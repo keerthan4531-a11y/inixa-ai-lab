@@ -211,6 +211,9 @@ export const GallerySection: React.FC = () => {
               gap={14}
               radius={16}
               squeeze={0.2}
+              autoplay={true}
+              interval={3.2}
+              captureWheel={false}
               focusOnClick
               captions
               onSelect={(idx) => {

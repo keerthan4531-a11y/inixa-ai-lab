@@ -190,6 +190,11 @@ const DepthCarousel = ({
     const onWheel = e => {
       const cfg = cfgRef.current;
       if (cfg.count < 2) return;
+      // Only intercept clearly horizontal trackpad/shift-wheel gestures so vertical page scrolling stays completely smooth
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      const isHorizontal = e.shiftKey || (absX > absY * 2 && absX >= 6);
+      if (!isHorizontal) return;
       e.preventDefault();
       tweenRef.current?.kill();
       const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -283,6 +288,7 @@ const DepthCarousel = ({
     const root = rootRef.current;
     let hovered = false;
     let focused = false;
+    let visible = true;
     const stop = () => {
       if (autoTimerRef.current) clearInterval(autoTimerRef.current);
       autoTimerRef.current = null;
@@ -291,7 +297,7 @@ const DepthCarousel = ({
       stop();
       autoTimerRef.current = window.setInterval(
         () => {
-          if (!hovered && !focused) navigateBy(1);
+          if (!hovered && !focused && visible && !document.hidden) navigateBy(1);
         },
         Math.max(cfgRef.current.autoplayDelay, 600)
       );
@@ -308,6 +314,16 @@ const DepthCarousel = ({
     const onFocusOut = () => {
       focused = false;
     };
+    let io;
+    if (root && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+        },
+        { rootMargin: '100px' }
+      );
+      io.observe(root);
+    }
     root?.addEventListener('mouseenter', onEnter);
     root?.addEventListener('mouseleave', onLeave);
     root?.addEventListener('focusin', onFocusIn);
@@ -315,6 +331,7 @@ const DepthCarousel = ({
     start();
     return () => {
       stop();
+      io?.disconnect();
       root?.removeEventListener('mouseenter', onEnter);
       root?.removeEventListener('mouseleave', onLeave);
       root?.removeEventListener('focusin', onFocusIn);
@@ -367,8 +384,8 @@ const DepthCarousel = ({
               className="depth-carousel__img"
               src={item.image}
               alt={item.alt || ''}
-              loading="eager"
-              decoding="sync"
+              loading={i < 3 ? 'eager' : 'lazy'}
+              decoding="async"
               draggable={false}
               onError={e => {
                 if (e.currentTarget.src !== DEFAULT_ITEMS[0].image) {

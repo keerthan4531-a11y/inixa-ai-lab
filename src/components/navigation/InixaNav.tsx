@@ -3,7 +3,7 @@ import { Link, useRoute, navigate } from '../../router'
 import GooeyNav from '../GooeyNav'
 import { MAIN_NAV_ITEMS } from '../../types/route'
 import { GlassButton } from '../common/GlassButton'
-import ElectricLogo from '../ElectricLogo'
+import { InixaBrandMark } from '../brand/InixaBrandMark'
 import { Search, Download, Sparkles, Menu, X } from 'lucide-react'
 
 interface InixaNavProps {
@@ -59,24 +59,11 @@ export const InixaNav: React.FC<InixaNavProps> = ({ onOpenSearch }) => {
         }`}
         aria-label="Primary"
       >
-        {/* Brand Mark */}
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5 no-underline">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#040a18] border border-emerald-400/40 p-0.5 shadow-md shadow-emerald-500/25 overflow-hidden group-hover:border-pink-500/60 transition-colors">
-            <ElectricLogo
-              src="/inixa-brand-electric.svg"
-              color="#00ff87"
-              glowColor="#be185d"
-              scale={0.82}
-              strands={3}
-              bend={0.5}
-              crackle={1.2}
-              arcs={1}
-              speed={2.2}
-              interactive
-            />
-          </div>
-          <span className="flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-white">
-            INIXA <span className="text-xs font-semibold tracking-wider text-[#00ff87]">LABS</span>
+        {/* Official INIXA Orbital Emblem + Metallic Wordmark */}
+        <Link to="/" className="group flex shrink-0 items-center gap-2 no-underline">
+          <InixaBrandMark variant="nav" size={36} showWordmark />
+          <span className="hidden xs:inline-flex text-[10px] font-mono font-black tracking-widest text-[#00ff87] px-1.5 py-0.5 rounded-md bg-[#00ff87]/10 border border-[#00ff87]/30">
+            LABS
           </span>
         </Link>
 

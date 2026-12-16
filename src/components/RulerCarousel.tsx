@@ -133,7 +133,7 @@ const RulerLines: React.FC<RulerLinesProps> = ({
       list.push(
         <div
           key={i}
-          className={`absolute w-[1.5px] rounded-full transition-colors ${height} ${colorClass} ${positionClass}`}
+          className={`absolute w-[1.5px] rounded-full ${height} ${colorClass} ${positionClass}`}
           style={{
             left: `${i * lineSpacing}%`,
             transform: "translateX(-50%)",
@@ -294,10 +294,13 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
     }
   }, [activeIndex, itemsPerSet, isResetting])
 
-  // Arrow key navigation
+  // Arrow key navigation (only when carousel is in view and not typing in an input)
   useEffect(() => {
+    if (!isVisible) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (isResetting) return
+      const tag = (event.target as HTMLElement | null)?.tagName
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
       if (event.key === "ArrowLeft") {
         event.preventDefault()
         setActiveIndex((prev) => prev - 1)
@@ -309,7 +312,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isResetting])
+  }, [isResetting, isVisible])
 
   const currentPage = currentOriginalIndex + 1
   const totalPages = itemsPerSet
@@ -324,13 +327,13 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       aria-label="Interactive Ruler Carousel"
     >
-      {/* Ambient background glow behind the ruler slider */}
+      {/* Ambient background glow behind the ruler slider (zero-cost radial gradient) */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] opacity-25"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25"
         style={{
-          width: compact ? "450px" : "700px",
-          height: compact ? "200px" : "350px",
-          background: `radial-gradient(circle, ${accentColor} 0%, ${secondaryColor} 70%, transparent 100%)`,
+          width: compact ? "650px" : "960px",
+          height: compact ? "280px" : "460px",
+          background: `radial-gradient(ellipse at center, ${accentColor} 0%, ${secondaryColor} 50%, transparent 72%)`,
         }}
         aria-hidden="true"
       />
@@ -364,7 +367,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
       >
         {/* Top Ruler Indicator — Full Width Span */}
         <div className="flex items-center justify-center relative w-full overflow-hidden">
-          <RulerLines top totalLines={161} accentColor={accentColor} compact={compact} />
+          <RulerLines top totalLines={81} accentColor={accentColor} compact={compact} />
           {/* Center tick neon marker */}
           <div
             className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-1 rounded-full pointer-events-none"
@@ -418,28 +421,17 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
               const isActive = index === activeIndex
 
               return (
-                <motion.button
+                <button
                   key={item.uniqueKey}
                   type="button"
                   onClick={() => handleItemClick(index)}
-                  className={`group relative text-center flex flex-col items-center justify-center cursor-pointer bg-transparent border-0 p-0 transition-colors duration-200 outline-none select-none ${
+                  className={`group relative text-center flex flex-col items-center justify-center cursor-pointer bg-transparent border-0 p-0 transition-[transform,opacity,color] duration-300 ease-out outline-none select-none ${
                     isActive ? "text-white" : "text-white/35 hover:text-white/65"
                   }`}
-                  animate={{
-                    scale: isActive ? 1 : 0.75,
-                    opacity: isActive ? 1 : 0.35,
-                  }}
-                  transition={
-                    isResetting
-                      ? { duration: 0 }
-                      : {
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 26,
-                        }
-                  }
                   style={{
                     width: `${ITEM_WIDTH}px`,
+                    transform: isActive ? "scale(1)" : "scale(0.75)",
+                    opacity: isActive ? 1 : 0.35,
                   }}
                 >
                   {/* Active Pillar Pill Badge */}
@@ -480,7 +472,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
                       {item.subtitle}
                     </span>
                   )}
-                </motion.button>
+                </button>
               )
             })}
           </motion.div>
@@ -488,7 +480,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
 
         {/* Bottom Ruler Indicator — Full Width Span */}
         <div className="flex items-center justify-center relative w-full overflow-hidden">
-          <RulerLines top={false} totalLines={161} accentColor={accentColor} compact={compact} />
+          <RulerLines top={false} totalLines={81} accentColor={accentColor} compact={compact} />
           {/* Bottom tick neon marker */}
           <div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3 h-1 rounded-full pointer-events-none"
@@ -524,7 +516,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
           type="button"
           onClick={handlePrevious}
           disabled={isResetting}
-          className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-pink-500/50 hover:bg-pink-500/10 hover:shadow-[0_0_15px_rgba(190,24,93,0.3)] active:scale-95 cursor-pointer disabled:opacity-40"
+          className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#040a18]/90 transition-all duration-200 hover:scale-105 hover:border-pink-500/50 hover:bg-pink-500/10 hover:shadow-[0_0_15px_rgba(190,24,93,0.3)] active:scale-95 cursor-pointer disabled:opacity-40"
           aria-label="Previous tech pillar"
           title="Previous Pillar (Arrow Left)"
         >
@@ -532,7 +524,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
         </button>
 
         {/* Page Counter & Progress Indicator */}
-        <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-[#040a18]/80 backdrop-blur-md">
+        <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-[#040a18]/95">
           <span className="text-xs font-mono font-bold text-[#00ff87]">
             {String(currentPage).padStart(2, "0")}
           </span>
@@ -580,7 +572,7 @@ export const RulerCarousel: React.FC<RulerCarouselProps> = ({
           type="button"
           onClick={handleNext}
           disabled={isResetting}
-          className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:shadow-[0_0_15px_rgba(0,255,135,0.3)] active:scale-95 cursor-pointer disabled:opacity-40"
+          className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#040a18]/90 transition-all duration-200 hover:scale-105 hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:shadow-[0_0_15px_rgba(0,255,135,0.3)] active:scale-95 cursor-pointer disabled:opacity-40"
           aria-label="Next tech pillar"
           title="Next Pillar (Arrow Right)"
         >

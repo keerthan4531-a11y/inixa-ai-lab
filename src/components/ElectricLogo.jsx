@@ -14,6 +14,7 @@ const FAR = 1e20;
 const ARCS = 5;
 const PULSES = 3;
 const PIXEL_BUDGET = 4e6;
+const SHAPE_CACHE = new Map();
 
 const hexToRgb = hex => {
   let h = String(hex || '').replace('#', '');
@@ -628,21 +629,29 @@ const ElectricLogo = ({
   });
 
   useEffect(() => {
+    const key = src || BOLT;
+    if (SHAPE_CACHE.has(key)) {
+      shapeRef.current = SHAPE_CACHE.get(key);
+      return undefined;
+    }
     let alive = true;
     const image = new Image();
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
     image.onload = () => {
       if (!alive) return;
-      let traced = null;
-      try {
-        traced = traceShape(image);
-      } catch {
-        traced = null;
+      let traced = SHAPE_CACHE.get(key) || null;
+      if (!traced) {
+        try {
+          traced = traceShape(image);
+          if (traced) SHAPE_CACHE.set(key, traced);
+        } catch {
+          traced = null;
+        }
       }
       if (traced) shapeRef.current = traced;
     };
-    image.src = src || BOLT;
+    image.src = key;
     return () => {
       alive = false;
       image.onload = null;
@@ -764,6 +773,8 @@ const ElectricLogo = ({
     let height = 1;
     let raf = 0;
     let last = performance.now();
+    let lastRender = 0;
+    let scrollFreezeUntil = 0;
     let visible = true;
 
     const load = (slot, next) => {
@@ -791,7 +802,8 @@ const ElectricLogo = ({
     const resize = () => {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+      const maxDpr = width <= 72 ? 1 : 1.5;
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, maxDpr, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
       uniforms.uResolution.value = [width, height];
     };
@@ -799,6 +811,13 @@ const ElectricLogo = ({
     const frame = now => {
       raf = 0;
       const s = settingsRef.current;
+      // Pause WebGL shader draw briefly during active scroll so page scrolling gets 100% GPU priority,
+      // and cap tiny navbar icon at ~24fps
+      if (now < scrollFreezeUntil || (width <= 72 && now - lastRender < 42)) {
+        if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastRender = now;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
 
@@ -947,11 +966,11 @@ const ElectricLogo = ({
         s.onRender?.(canvas);
       }
 
-      if (visible) raf = requestAnimationFrame(frame);
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
     const start = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -981,9 +1000,27 @@ const ElectricLogo = ({
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      start();
+      if (visible) {
+        start();
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     });
     intersectionObserver.observe(container);
+    const onVisibility = () => {
+      if (document.hidden && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!document.hidden && visible) {
+        start();
+      }
+    };
+    const onScroll = () => {
+      scrollFreezeUntil = performance.now() + 95;
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     resize();
     start();
@@ -993,6 +1030,8 @@ const ElectricLogo = ({
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onScroll);
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointerleave', onLeave);

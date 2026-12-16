@@ -94,8 +94,8 @@ const BEND_PRESETS = {
 };
 
 const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
-const TAPS = 12;
-const PIXEL_BUDGET = 4.5e6;
+const TAPS = 8;
+const PIXEL_BUDGET = 1.5e6;
 const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };
 
 const wrap = (value, size) => ((((value + size / 2) % size) + size) % size) - size / 2;
@@ -279,7 +279,7 @@ const FlexCarousel = ({
   autoplay = false,
   interval = 4,
   captions = true,
-  captureWheel = true,
+  captureWheel = false,
   onChange,
   onSelect,
   className = '',
@@ -420,7 +420,7 @@ const FlexCarousel = ({
     });
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const anisotropy = renderer.getExtension('EXT_texture_filter_anisotropic') ? 8 : 0;
+    const anisotropy = renderer.getExtension('EXT_texture_filter_anisotropic') ? 2 : 0;
 
     let slots = [];
     let width = 1;
@@ -431,8 +431,9 @@ const FlexCarousel = ({
     let mode = 'spring';
     let wheelAt = 0;
     let raf = 0;
+    let autoplayTimer = 0;
     let last = performance.now();
-    let visible = true;
+    let visible = typeof IntersectionObserver === 'undefined';
     let alive = true;
     let dirty = true;
     let activeIndex = -1;
@@ -535,6 +536,11 @@ const FlexCarousel = ({
           slot.color = [0.5, 0.5, 0.5];
         }
         slot.loaded = true;
+        // Only animate fade-in if near current viewport; off-screen cards snap to ready=1 immediately
+        if (layout) {
+          const baseRel = wrap(layout.centers[index] - pos, layout.loop);
+          if (Math.abs(baseRel) > width + 160) slot.ready = 1;
+        }
         dirty = true;
         start();
       };
@@ -544,7 +550,7 @@ const FlexCarousel = ({
         dirty = true;
         start();
       };
-      // Stagger off-screen / high-index image fetches so initial page load stays 60fps+
+      // Stagger off-screen / high-index image fetches smoothly without starving the GPU
       let timerId = 0;
       if (index < 10) {
         image.src = item.src;
@@ -553,7 +559,7 @@ const FlexCarousel = ({
           if (alive && slots.includes(slot)) {
             image.src = item.src;
           }
-        }, 120 + (index - 10) * 35);
+        }, 180 + (index - 10) * 45);
       }
       slot.dispose = () => {
         if (timerId) window.clearTimeout(timerId);
@@ -564,7 +570,16 @@ const FlexCarousel = ({
       return slot;
     };
 
+    let pendingItems = null;
+    let hasLoadedItems = false;
+
     const setItems = next => {
+      if (!visible && !hasLoadedItems) {
+        pendingItems = next;
+        return;
+      }
+      hasLoadedItems = true;
+      pendingItems = null;
       slots.forEach(slot => slot.dispose());
       slots = next.map(loadSlot);
       activeIndex = -1;
@@ -769,8 +784,9 @@ const FlexCarousel = ({
       layout = m;
 
       if (!introState.running && !introState.done) {
-        const allSettled = slots.every(slot => slot.loaded || slot.failed);
-        if (allSettled || now - introState.readyAt > 3500) {
+        const visibleSlots = slots.slice(0, 8);
+        const allSettled = visibleSlots.every(slot => slot.loaded || slot.failed);
+        if (allSettled || now - introState.readyAt > 1200) {
           goal = snapPoint(m, goal);
           pos = goal;
           beginIntro(s, m);
@@ -830,24 +846,30 @@ const FlexCarousel = ({
         else focus.pending = -1;
       }
 
-      if (
-        s.autoplay &&
-        !reducedMotion &&
-        introState.done &&
-        focus.target === 0 &&
-        focus.t < 0.01 &&
-        !pointer.over &&
-        !pointer.down &&
-        !hasFocus &&
-        mode === 'spring' &&
-        Math.abs(goal - pos) < 1 &&
-        now - interactedAt > 3000 &&
-        now - autoplayAt > s.interval * 1000
-      ) {
-        autoplayAt = now;
-        step(m, 1);
+      // Autoplay advances on its own lightweight timer without forcing 60fps idle WebGL draws
+      if (!autoplayTimer && s.autoplay && !reducedMotion && visible && !document.hidden && introState.done) {
+        const tickAutoplay = () => {
+          autoplayTimer = 0;
+          const cur = settingsRef.current;
+          if (!alive || !visible || document.hidden || !cur?.autoplay || reducedMotion) return;
+          const nowTs = performance.now();
+          if (
+            introState.done &&
+            focus.target === 0 &&
+            focus.t < 0.01 &&
+            !pointer.down &&
+            !hasFocus &&
+            mode === 'spring' &&
+            Math.abs(goal - pos) < 2 &&
+            nowTs - interactedAt > 2500
+          ) {
+            autoplayAt = nowTs;
+            step(metrics(cur), 1);
+          }
+          autoplayTimer = window.setTimeout(tickAutoplay, Math.max(800, (cur?.interval || 3.2) * 1000));
+        };
+        autoplayTimer = window.setTimeout(tickAutoplay, Math.max(800, s.interval * 1000));
       }
-      if (s.autoplay && !reducedMotion) animating = true;
 
       const travel = Math.abs(pos - lastPos) / dt;
       lastPos = pos;
@@ -1017,11 +1039,13 @@ const FlexCarousel = ({
         else container.removeAttribute('data-hover');
       }
 
-      if (visible && (animating || waiting || dirty || pointer.down)) raf = requestAnimationFrame(frame);
+      if (visible && !document.hidden && (animating || waiting || dirty || pointer.down)) {
+        raf = requestAnimationFrame(frame);
+      }
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1162,9 +1186,11 @@ const FlexCarousel = ({
         dy = 0;
       }
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
-      const horizontal = Math.abs(dx) > Math.abs(dy);
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      const horizontal = e.shiftKey || (absX > absY * 1.8 && absX >= 4);
       if (!horizontal && !s.captureWheel) return;
-      e.preventDefault();
+      if (s.captureWheel && e.cancelable) e.preventDefault();
       skipIntro();
       interactedAt = performance.now();
       if (closeFocus()) return;
@@ -1224,7 +1250,7 @@ const FlexCarousel = ({
     container.addEventListener('pointerup', onPointerUp);
     container.addEventListener('pointerleave', onPointerLeave);
     container.addEventListener('pointercancel', onPointerCancel);
-    container.addEventListener('wheel', onWheel, { passive: false });
+    container.addEventListener('wheel', onWheel, { passive: !captureWheel });
     container.addEventListener('keydown', onKeyDown);
     container.addEventListener('focus', onFocus);
     container.addEventListener('blur', onBlur);
@@ -1232,10 +1258,25 @@ const FlexCarousel = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      start();
-    });
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          if (pendingItems) setItems(pendingItems);
+          start();
+        } else {
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+          if (autoplayTimer) {
+            window.clearTimeout(autoplayTimer);
+            autoplayTimer = 0;
+          }
+        }
+      },
+      { rootMargin: '350px' }
+    );
     intersectionObserver.observe(container);
 
     engineRef.current = {
@@ -1255,6 +1296,7 @@ const FlexCarousel = ({
       visible = false;
       engineRef.current = null;
       cancelAnimationFrame(raf);
+      if (autoplayTimer) window.clearTimeout(autoplayTimer);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       container.removeEventListener('pointerdown', onPointerDown);

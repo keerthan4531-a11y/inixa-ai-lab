@@ -67,11 +67,11 @@ export const DeviceMockup: React.FC<DeviceMockupProps> = ({
         perspective: '1200px',
       }}
     >
-      {/* Dynamic back-glow aura */}
+      {/* Dynamic back-glow aura (zero-cost radial gradient) */}
       <div
-        className="pointer-events-none absolute -inset-4 rounded-[48px] opacity-40 blur-2xl transition-all duration-700"
+        className="pointer-events-none absolute -inset-10 rounded-[60px] opacity-35 transition-transform duration-700"
         style={{
-          background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`,
+          background: `radial-gradient(circle, ${glowColor} 0%, transparent 68%)`,
           transform: isHovered ? 'scale(1.08)' : 'scale(1)',
         }}
       />
@@ -100,7 +100,7 @@ export const DeviceMockup: React.FC<DeviceMockupProps> = ({
             src={encodeURI(resolvedSrc)}
             alt={resolvedAlt}
             loading="eager"
-            decoding="sync"
+            decoding="async"
             draggable={false}
             style={{
               position: 'absolute',

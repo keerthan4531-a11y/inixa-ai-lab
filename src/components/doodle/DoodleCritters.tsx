@@ -101,7 +101,7 @@ const PerchingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -115,6 +115,7 @@ const PerchingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
       .anim-bird-peck {
         transform-origin: 0px -4px;
         animation: birdPeck 5s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-bird-peck">
@@ -151,7 +152,7 @@ const SingingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(255,210,63,0.35))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -160,8 +161,8 @@ const SingingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
         50% { opacity: 1; }
         100% { opacity: 0; transform: translate(16px, -24px) scale(1.2); }
       }
-      .anim-note-1 { animation: noteFloat 2.4s ease-out infinite; }
-      .anim-note-2 { animation: noteFloat 2.4s ease-out 1s infinite; }
+      .anim-note-1 { animation: noteFloat 2.4s ease-out infinite; will-change: transform, opacity; }
+      .anim-note-2 { animation: noteFloat 2.4s ease-out 1s infinite; will-change: transform, opacity; }
     `}</style>
     {/* Floating Notes */}
     <g className="anim-note-1" style={{ transformOrigin: '30px -40px' }}>
@@ -197,7 +198,7 @@ const FlyingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.78}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -205,7 +206,7 @@ const FlyingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
         0%, 100% { transform: translateY(0) rotate(-3deg); }
         50% { transform: translateY(-6px) rotate(4deg); }
       }
-      .anim-bird-fly { animation: birdFly 1.8s ease-in-out infinite; }
+      .anim-bird-fly { animation: birdFly 1.8s ease-in-out infinite; will-change: transform; }
     `}</style>
     <g className="anim-bird-fly">
       {/* Extended Flight Wings */}
@@ -230,7 +231,7 @@ const PeekingBirdSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.9}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <g>
@@ -350,7 +351,7 @@ const WaddlingPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -361,6 +362,7 @@ const WaddlingPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
       .anim-penguin-waddle {
         transform-origin: 0px 4px;
         animation: penguinWaddle 1.6s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-penguin-waddle">
@@ -405,7 +407,7 @@ const HeadphonesPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.4))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -415,6 +417,7 @@ const HeadphonesPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
       }
       .anim-penguin-bob {
         animation: headBob 1.2s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-penguin-bob">
@@ -463,7 +466,7 @@ const SlidingPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.65}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,210,255,0.35))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -473,6 +476,7 @@ const SlidingPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
       }
       .anim-penguin-slide {
         animation: iceSlide 2s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-penguin-slide">
@@ -508,7 +512,7 @@ const PeekingPenguinSVG: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.85}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <g>

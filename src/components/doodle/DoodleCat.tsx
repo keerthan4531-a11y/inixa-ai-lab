@@ -106,7 +106,7 @@ const SittingCat: React.FC<{ size: number }> = ({ size }) => (
     height={size}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -122,10 +122,12 @@ const SittingCat: React.FC<{ size: number }> = ({ size }) => (
       .anim-cat-tail {
         transform-origin: 18px -4px;
         animation: catTailWag 2.6s ease-in-out infinite;
+        will-change: transform;
       }
       .anim-cat-ear {
         transform-origin: -22px -86px;
         animation: catEarTwitch 4s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="dcf-art">
@@ -199,7 +201,7 @@ const PeekingCat: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.88}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -209,6 +211,7 @@ const PeekingCat: React.FC<{ size: number }> = ({ size }) => (
       }
       .anim-cat-peek {
         animation: catPeekBob 3.5s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-cat-peek">
@@ -259,7 +262,7 @@ const SleepingCat: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.68}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(255,210,63,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -275,9 +278,10 @@ const SleepingCat: React.FC<{ size: number }> = ({ size }) => (
       .anim-cat-breathe {
         transform-origin: 0px 0px;
         animation: catBreathe 3.8s ease-in-out infinite;
+        will-change: transform;
       }
-      .anim-zzz-1 { animation: zzzFloat 2.8s ease-out infinite; }
-      .anim-zzz-2 { animation: zzzFloat 2.8s ease-out 1.2s infinite; }
+      .anim-zzz-1 { animation: zzzFloat 2.8s ease-out infinite; will-change: transform, opacity; }
+      .anim-zzz-2 { animation: zzzFloat 2.8s ease-out 1.2s infinite; will-change: transform, opacity; }
     `}</style>
     {/* Floating z Z Z */}
     <g className="anim-zzz-1" style={{ transformOrigin: '15px -20px' }}>
@@ -327,7 +331,7 @@ const StretchingCat: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.78}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(190,24,93,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -337,6 +341,7 @@ const StretchingCat: React.FC<{ size: number }> = ({ size }) => (
       }
       .anim-cat-stretch {
         animation: catStretch 4s ease-in-out infinite;
+        will-change: transform;
       }
     `}</style>
     <g className="anim-cat-stretch">
@@ -377,7 +382,7 @@ const LoafCat: React.FC<{ size: number }> = ({ size }) => (
     height={size * 0.82}
     className="overflow-visible"
     style={{
-      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(0,255,135,0.3))',
+      filter: 'drop-shadow(2px 3px 0px rgba(0,0,0,0.8))',
     }}
   >
     <style>{`
@@ -388,6 +393,7 @@ const LoafCat: React.FC<{ size: number }> = ({ size }) => (
       .anim-cat-eyes {
         transform-origin: 0px -18px;
         animation: catBlink 4.2s infinite;
+        will-change: transform;
       }
     `}</style>
     <g>

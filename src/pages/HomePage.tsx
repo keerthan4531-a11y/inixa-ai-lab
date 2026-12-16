@@ -15,14 +15,16 @@ import { Download, Sparkles, Shield, ArrowRight, Layers, Smartphone } from 'luci
 import { ART, DoodleIcon, CrewKind } from '../components/footer/DoodleCrewFooter'
 import { DoodleCat } from '../components/doodle/DoodleCat'
 
-const DRIFT_ITEMS = ALL_AUDITED_SCREENSHOTS.map((shot) => {
-  const prod = ALL_PRODUCTS.find((p) => p.id === shot.product)
-  return {
-    image: shot.assetPath,
-    title: prod ? `${prod.name} — ${shot.whatItShows}` : shot.whatItShows,
-    href: `/product/${shot.product}`,
-  }
-})
+const DRIFT_ITEMS = ALL_AUDITED_SCREENSHOTS.filter((_, idx) => idx % 3 === 0 || idx < 7)
+  .slice(0, 35)
+  .map((shot) => {
+    const prod = ALL_PRODUCTS.find((p) => p.id === shot.product)
+    return {
+      image: shot.assetPath,
+      title: prod ? `${prod.name} — ${shot.whatItShows}` : shot.whatItShows,
+      href: `/product/${shot.product}`,
+    }
+  })
 
 interface HomePageProps {
   onOpenSearch?: () => void
@@ -270,19 +272,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
       <ProductMarquee />
 
       {/* 3. Labs Grid Section (Flagship Free Products) */}
-      <LabsGridSection />
+      <div className="cv-section">
+        <LabsGridSection />
+      </div>
 
       {/* 3.5 Solutions / Work With Us (B2B & Client Builds) */}
-      <ServicesSection />
+      <div className="cv-section">
+        <ServicesSection />
+      </div>
 
       {/* 4. Real 3D Hardware Showcase */}
-      <Hardware3DSection />
+      <div className="cv-section">
+        <Hardware3DSection />
+      </div>
 
       {/* 5. Production Screenshot Gallery (56 Screens) */}
-      <GallerySection />
+      <div className="cv-section">
+        <GallerySection />
+      </div>
 
       {/* 6. Comprehensive Ecosystem Download Banner (Doodle Card) */}
-      <section className="relative py-24 px-4 sm:px-6 overflow-hidden w-full max-w-[100vw]">
+      <section className="cv-section relative py-24 px-4 sm:px-6 overflow-hidden w-full max-w-[100vw]">
         <div className="max-w-6xl mx-auto">
           <div className="doodle-card rounded-[32px] p-8 sm:p-14 relative overflow-hidden text-center sm:text-left">
             {/* Peeking Mascot: Juno the Kid on top right */}
@@ -366,10 +376,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
       </section>
 
       {/* 6.5 Traction, Community, Roadmap & Careers */}
-      <TractionRoadmapSection />
+      <div className="cv-section">
+        <TractionRoadmapSection />
+      </div>
 
       {/* 7. React Bits 3D DriftWall Showcase — Living Ecosystem Horizon */}
-      <section className="relative py-16 overflow-hidden border-t-2 border-dashed border-white/20 bg-[#020612] w-full max-w-[100vw]">
+      <section className="cv-section relative py-16 overflow-hidden border-t-2 border-dashed border-white/20 bg-[#020612] w-full max-w-[100vw]">
         {/* Peeking Cat on top of 3D DriftWall Header */}
         <div className="flex justify-center -mb-3 relative z-20 pointer-events-auto">
           <DoodleCat pose="peeking" size={58} speech="Watching 56 screens drift by! 👀" speechAlign="top" />
@@ -413,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
       </section>
 
       {/* 8. React Bits LogoLoop — Technology Ecosystem & Native Engineering Strip */}
-      <section className="relative py-14 border-t-2 border-dashed border-white/20 bg-[#020612] overflow-hidden w-full max-w-[100vw]" aria-label="Technology Stack">
+      <section className="cv-section relative py-14 border-t-2 border-dashed border-white/20 bg-[#020612] overflow-hidden w-full max-w-[100vw]" aria-label="Technology Stack">
         {/* Stretching Cat on top of Technology Stack */}
         <div className="flex justify-center -mb-3 relative z-20 pointer-events-auto">
           <DoodleCat pose="stretching" size={66} speech="Stretching on native Kotlin & Rust! 🐾" speechAlign="top" />

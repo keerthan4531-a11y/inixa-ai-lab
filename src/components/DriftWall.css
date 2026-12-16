@@ -14,8 +14,27 @@
   --dw-gray: 0;
   --dw-overlay: #060010;
   --dw-edge: 40%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.drift-wall::before,
+.drift-wall::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.drift-wall::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--dw-overlay, #020612) 0%, transparent 100%);
+}
+
+.drift-wall::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--dw-overlay, #020612) 0%, transparent 100%);
 }
 
 .drift-wall__plane {
@@ -51,6 +70,7 @@
   flex: 0 0 auto;
   outline: none;
   transform-style: preserve-3d;
+  contain: layout style;
 }
 
 .drift-wall__inner {
@@ -61,7 +81,6 @@
   overflow: hidden;
   background: #0b0b12;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.75);
   opacity: var(--dw-dim);
   transform: translateZ(0);
   pointer-events: none;
@@ -77,8 +96,6 @@
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: grayscale(var(--dw-gray)) saturate(0.92);
-  transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   user-select: none;
   -webkit-user-drag: none;
 }

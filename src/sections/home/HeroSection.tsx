@@ -3,7 +3,7 @@ import { Magnet } from '../../components/react-bits/Magnet'
 import DecryptedText from '../../components/react-bits/DecryptedText'
 import TechText from '../../components/TechText'
 import Shuffle from '../../components/Shuffle'
-import ElectricLogo from '../../components/ElectricLogo'
+import { InixaBrandMark } from '../../components/brand/InixaBrandMark'
 import DepthCarousel, { DepthCarouselItem } from '../../components/DepthCarousel'
 import TextType from '../../components/TextType'
 import { ALL_AUDITED_SCREENSHOTS } from '../../data/screenshotMap'
@@ -228,23 +228,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
       <DoodleHeroBackground />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
-        {/* Brand band: ElectricLogo + interactive TechText wordmark */}
+        {/* Brand band: Official INIXA Orbital Emblem + Wordmark */}
         <div className="mb-2 sm:mb-4 text-center">
-          <div className="mx-auto mb-2 sm:mb-3 flex items-center justify-center">
-            <div className="relative h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 rounded-xl sm:rounded-2xl bg-[#040a18] border-2 border-white p-1 shadow-[3px_3px_0_#00ff87] sm:shadow-[4px_4px_0_#00ff87] overflow-hidden -rotate-2">
-              <ElectricLogo
-                src="/inixa-brand-electric.svg"
-                color="#00ff87"
-                glowColor="#be185d"
-                scale={0.82}
-                strands={4}
-                bend={0.6}
-                crackle={1.4}
-                arcs={1}
-                speed={2.2}
-                interactive
-              />
-            </div>
+          <div className="mx-auto mb-3 sm:mb-4 flex items-center justify-center">
+            <InixaBrandMark variant="hero" size={88} />
           </div>
 
           {/* Interactive Doodle Cat Animation Switch */}
@@ -316,8 +303,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSearch }) => {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center px-2">
-                <h1 className="text-[clamp(2rem,7vw,5.8rem)] font-black tracking-tight text-white select-none leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] text-center">
-                  INIX<span className="text-[#00ff87]">A</span>
+                <h1 className="flex items-center justify-center select-none">
+                  <img
+                    src="/inixa-wordmark.png"
+                    alt="INIXA"
+                    draggable={false}
+                    className="h-9 sm:h-14 md:h-20 w-auto object-contain drop-shadow-[0_6px_28px_rgba(56,189,248,0.28)]"
+                  />
+                  <span className="sr-only">INIXA</span>
                 </h1>
               </div>
             )}

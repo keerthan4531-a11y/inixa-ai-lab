@@ -49,11 +49,11 @@ export const Hardware3DSection: React.FC = () => {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden" id="showcase">
-      {/* Background Caustic Glow */}
+      {/* Background Caustic Glow (zero-cost radial gradient) */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full blur-[140px] opacity-25"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[760px] w-[760px] rounded-full opacity-25"
         style={{
-          background: `radial-gradient(circle, ${selectedProduct.accentColor} 0%, transparent 70%)`,
+          background: `radial-gradient(circle, ${selectedProduct.accentColor} 0%, transparent 65%)`,
         }}
       />
 

@@ -4,6 +4,7 @@ import { useAllApks, useAllProductsMap } from '../data/developerApps'
 import { PRODUCTS_BY_ID } from '../data/products'
 import { ProductIcon } from '../components/products/ProductIcons'
 import { InixaFooter } from '../components/footer/InixaFooter'
+import { InixaBrandMark } from '../components/brand/InixaBrandMark'
 import {
   ART,
   ACCENT,
@@ -304,6 +305,9 @@ export const DownloadsPage: React.FC = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* HERO SECTION: Hand-Drawn Sketchbook Header with Mascot Crew */}
         <div className="text-center max-w-4xl mx-auto mb-14 pt-4">
+          <div className="flex justify-center mb-5">
+            <InixaBrandMark variant="seal" size={62} />
+          </div>
           {/* Stamped Tagline Badge with Pip the Bird */}
           <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border-2 border-[#00ff87] bg-[#040a18] shadow-[3px_3px_0_#be185d] transform -rotate-1 mb-6">
             <DoodleIcon kind="bolt" size={16} />

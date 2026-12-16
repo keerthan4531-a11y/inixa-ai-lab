@@ -1,6 +1,7 @@
 import * as React from "react"
 import { navigate } from "../../router"
 import { ALL_PRODUCTS } from "../../data/products"
+import { InixaBrandMark } from "../brand/InixaBrandMark"
 
 /**
  * Doodle Crew Footer — a site footer drawn like the last page of a sketchbook.
@@ -767,6 +768,8 @@ export function DoodleCrewFooter({
     return () => mq.removeEventListener?.("change", on)
   }, [])
 
+  const startRafRef = React.useRef<(() => void) | null>(null)
+
   React.useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -780,10 +783,13 @@ export function DoodleCrewFooter({
       (entries) => {
         for (const e of entries) {
           s.visible = e.isIntersecting
-          if (e.isIntersecting) setPlay(true)
+          if (e.isIntersecting) {
+            setPlay(true)
+            startRafRef.current?.()
+          }
         }
       },
-      { threshold: [0, 0.05, 0.12, 0.3] },
+      { rootMargin: "0px", threshold: [0, 0.05, 0.12, 0.3] },
     )
     io.observe(root)
     return () => io.disconnect()
@@ -811,11 +817,12 @@ export function DoodleCrewFooter({
       return { x: inv.a * cx + inv.c * cy + inv.e, y: inv.b * cx + inv.d * cy + inv.f }
     }
     const frame = (now: number) => {
-      raf = requestAnimationFrame(frame)
+      raf = 0
       if (!s.visible || document.hidden) {
         last = now
         return
       }
+      raf = requestAnimationFrame(frame)
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       const t = now / 1000
@@ -868,23 +875,42 @@ export function DoodleCrewFooter({
       if (world && s.floaters.length) {
         const started = play && s.start ? now - s.start > tl.doodles || reduced : false
         if (started) {
-          const r = world.getBoundingClientRect()
-          const px = s.inside && interactive ? s.px - r.left : NaN
-          const py = s.inside && interactive ? s.py - r.top : NaN
+          let px = NaN
+          let py = NaN
+          if (s.inside && interactive) {
+            const r = world.getBoundingClientRect()
+            px = s.px - r.left
+            py = s.py - r.top
+          }
           if (!reduced) for (const f of s.floaters) stepFloater(f, dt, t, s.w, s.h, px, py, 110, rand)
           paintDoodles()
         }
       }
 
-      if (!reduced && now - boilAt > 125) {
+      if (!reduced && now - boilAt > 150) {
         boilAt = now
         boil = (boil + 1) % 3
         const f = "url(#" + uid + "-boil" + boil + ")"
         for (const el of crewLayerRefs.current) if (el) el.setAttribute("filter", f)
       }
     }
-    raf = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(raf)
+    const startLoop = () => {
+      if (!raf && s.visible && !document.hidden) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      }
+    }
+    startRafRef.current = startLoop
+    const onVis = () => {
+      if (!document.hidden && s.visible) startLoop()
+    }
+    document.addEventListener("visibilitychange", onVis)
+    if (s.visible) startLoop()
+    return () => {
+      startRafRef.current = null
+      document.removeEventListener("visibilitychange", onVis)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [placed, play, reduced, interactive, uid, tl.doodles])
 
   React.useEffect(() => () => window.clearTimeout(talkTimer.current), [])
@@ -988,25 +1014,22 @@ export function DoodleCrewFooter({
 
       {/* Atmospheric ambient back-glow in Dark Blue + Light Green + Dark Pink */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-emerald-500/10 blur-[130px]" />
-        <div className="absolute -bottom-24 right-1/4 h-96 w-96 rounded-full bg-pink-600/15 blur-[140px]" />
+        <div
+          className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.11) 0%, transparent 68%)" }}
+        />
+        <div
+          className="absolute -bottom-36 right-1/4 h-[540px] w-[540px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(219,39,119,0.14) 0%, transparent 68%)" }}
+        />
       </div>
 
       <div className="dcf-top dcf-rise relative z-10" style={{ "--d": "0ms" } as React.CSSProperties}>
         <div className="dcf-brand">
-          <span className="dcf-logo" aria-hidden="true">
-            <svg viewBox="-60 -150 120 120" width="30" height="30">
-              <g className="dcf-art">
-                <path d="M-30 -104 C-40 -112 -44 -124 -40 -138 C-32 -129 -22 -122 -13 -114 Z" />
-                <path d="M18 -114 C26 -124 36 -130 47 -133 C45 -120 41 -110 32 -101 Z" />
-                <path d="M-44 -30 C-54 -56 -54 -70 -42 -90 C-32 -110 -14 -118 2 -118 C22 -118 40 -108 48 -88 C58 -68 56 -54 48 -30 Z" />
-                <circle className="k" cx="-15" cy="-84" r="5.5" />
-                <circle className="k" cx="13" cy="-86" r="5.5" />
-                <path className="n" d="M-12 -66 C-6 -60 6 -60 12 -67" />
-              </g>
-            </svg>
+          <InixaBrandMark variant="seal" size={38} showWordmark />
+          <span className="ml-1 text-[10px] font-mono font-black tracking-widest uppercase text-[#00ff87] px-2 py-0.5 rounded-full border border-[#00ff87]/35 bg-[#00ff87]/10">
+            LABS
           </span>
-          <span className="dcf-brandname tracking-wider">{brand}</span>
         </div>
         {blurb && <p className="dcf-blurb">{blurb}</p>}
         {columns.length > 0 && (

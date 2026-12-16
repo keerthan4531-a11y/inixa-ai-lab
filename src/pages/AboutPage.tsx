@@ -6,6 +6,7 @@ import { DoodleIcon, ART, CrewKind } from '../components/footer/DoodleCrewFooter
 import { DoodleCat } from '../components/doodle/DoodleCat'
 import { DoodleBird, DoodlePenguin, DoodleSketchArrow } from '../components/doodle/DoodleCritters'
 import { AboutLaunchVideoModal } from '../components/AboutLaunchVideoModal'
+import { InixaBrandMark } from '../components/brand/InixaBrandMark'
 import { useRoute, navigate } from '../router'
 import {
   Sparkles,
@@ -590,9 +591,12 @@ export const AboutPage: React.FC = () => {
                 <DoodleBird pose="flying" size={60} speech="Living Sketchbook manifesto! 📜" speechAlign="left" />
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-white bg-[#060e24] px-3.5 py-1 text-xs font-mono font-bold text-[#00ff87] mb-4 shadow-[2px_2px_0_#be185d]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>DECLARATION OF INDEPENDENT SOFTWARE</span>
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white bg-[#060e24] px-3.5 py-1 text-xs font-mono font-bold text-[#00ff87] shadow-[2px_2px_0_#be185d]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>DECLARATION OF INDEPENDENT SOFTWARE</span>
+                </div>
+                <InixaBrandMark variant="seal" size={44} showWordmark />
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-6">

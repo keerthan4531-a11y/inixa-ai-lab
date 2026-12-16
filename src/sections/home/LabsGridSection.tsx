@@ -303,8 +303,12 @@ export const LabsGridSection: React.FC = () => {
 
   return (
     <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 overflow-hidden" id="experiments">
-      {/* Background atmospheric ambient aura — Light Green + Dark Pink over Dark Blue */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-gradient-to-r from-emerald-500/15 via-pink-600/15 to-emerald-400/10 blur-[130px] rounded-full" aria-hidden="true" />
+      {/* Background atmospheric ambient aura — Light Green + Dark Pink over Dark Blue (GPU-free radial gradient) */}
+      <div
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 rounded-full"
+        style={{ background: 'radial-gradient(ellipse at center, rgba(16,185,129,0.14) 0%, rgba(219,39,119,0.10) 45%, transparent 72%)' }}
+        aria-hidden="true"
+      />
 
       {/* Header section with doodle sketchbook typography and stamped badge */}
       <div className="mb-10 text-center relative z-10">

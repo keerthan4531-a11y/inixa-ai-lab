@@ -4,6 +4,7 @@ import { DoodleCat } from '../components/doodle/DoodleCat'
 import { DoodleBird, DoodlePenguin } from '../components/doodle/DoodleCritters'
 import { DoodleIcon } from '../components/footer/DoodleCrewFooter'
 import { InixaFooter } from '../components/footer/InixaFooter'
+import { InixaBrandMark } from '../components/brand/InixaBrandMark'
 import { Product, ProductCategory, ProductApk, ProductFeature } from '../types/product'
 import {
   saveDeveloperApp,
@@ -364,6 +365,9 @@ export const DeveloperPortalPage: React.FC = () => {
             </div>
 
             <div className="doodle-card rounded-3xl p-6 sm:p-10 text-center">
+              <div className="flex justify-center mb-4">
+                <InixaBrandMark variant="seal" size={62} />
+              </div>
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-white bg-[#071329] shadow-[3px_3px_0_#be185d] -rotate-1 mb-6">
                 <Lock className="w-4 h-4 text-[#00ff87]" />

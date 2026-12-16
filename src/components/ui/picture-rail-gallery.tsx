@@ -79,7 +79,7 @@ const PERSPECTIVE = 1200;
 const GAP = 0.24;
 const BREATH = 0.08;
 const EDGE = 36;
-const SUPERSAMPLE = 2;
+const SUPERSAMPLE = 1;
 const LIFT_GROW = 1.08;
 const LIFT_SCALE = 0.05;
 const LIFT_Z = 24;
@@ -259,7 +259,10 @@ export function PictureRailGallery({
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const count = items.length;
   const controlled = activeProp !== undefined;
+  const sectionRef = React.useRef(null as HTMLElement | null);
   const stageRef = React.useRef(null as HTMLDivElement | null);
+  const visibleRef = React.useRef(true);
+  const [inView, setInView] = React.useState(true);
   const hangs = React.useRef([] as (HTMLDivElement | null)[]);
   const backs = React.useRef([] as (HTMLDivElement | null)[]);
   const swings = React.useRef([] as (HTMLSpanElement | null)[]);
@@ -452,8 +455,11 @@ export function PictureRailGallery({
           busy = true;
         }
       }
-      if (busy) s.raf = requestAnimationFrame(step);
-      else {
+      if (busy && visibleRef.current && !document.hidden) s.raf = requestAnimationFrame(step);
+      else if (busy) {
+        s.raf = 0;
+        s.last = 0;
+      } else {
         s.raf = 0;
         s.last = 0;
         for (let i = 0; i < n; i++) {
@@ -492,7 +498,7 @@ export function PictureRailGallery({
       }
       return;
     }
-    if (!s.raf) {
+    if (!s.raf && visibleRef.current && !document.hidden) {
       s.last = 0;
       s.raf = requestAnimationFrame(step);
     }
@@ -576,6 +582,25 @@ export function PictureRailGallery({
     []
   );
 
+  React.useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) kick();
+        else if (sim.current.raf) {
+          cancelAnimationFrame(sim.current.raf);
+          sim.current.raf = 0;
+        }
+      },
+      { rootMargin: "150px" }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [kick]);
+
   React.useEffect(() => () => {
     cancelAnimationFrame(sim.current.raf);
     sim.current.raf = 0;
@@ -599,7 +624,7 @@ export function PictureRailGallery({
 
   const beat = React.useRef(0);
   React.useEffect(() => {
-    if (!playing || reduced || openIndex !== null || count === 0 || !layout.width) {
+    if (!playing || !inView || reduced || openIndex !== null || count === 0 || !layout.width) {
       beat.current = 0;
       return;
     }
@@ -608,11 +633,13 @@ export function PictureRailGallery({
     let timer = window.setTimeout(function advance() {
       const now = live.current.active;
       beat.current += interval;
-      choose(now === null ? live.current.carouselIndex : (now + 1) % live.current.count);
+      if (!document.hidden) {
+        choose(now === null ? live.current.carouselIndex : (now + 1) % live.current.count);
+      }
       timer = window.setTimeout(advance, Math.max(0, beat.current - performance.now()));
     }, Math.max(0, beat.current - start));
     return () => window.clearTimeout(timer);
-  }, [playing, reduced, openIndex, count, interval, layout.width, choose, current]);
+  }, [playing, inView, reduced, openIndex, count, interval, layout.width, choose, current]);
 
   const open = React.useCallback((index: number) => {
     stop();
@@ -737,6 +764,7 @@ export function PictureRailGallery({
 
   return (
     <section
+      ref={sectionRef}
       className={`relative select-none text-white ${className ?? ""}`}
       style={{ minHeight: layout.stageH + 160 }}
       {...rest}
@@ -829,13 +857,13 @@ export function PictureRailGallery({
                 />
                 <span
                   className="absolute opacity-80"
-                  style={{ left: 0, top, width: w, height: h, filter: "blur(14px)" }}
+                  style={{ left: 0, top, width: w, height: h }}
                 >
                   <span
                     ref={(node) => {
                       shadows.current[i] = node;
                     }}
-                    className="absolute inset-0 rounded-[38px] bg-black/90 shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
+                    className="absolute inset-0 rounded-[38px] bg-black/85 shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
                   />
                 </span>
               </div>
@@ -1243,6 +1271,7 @@ function PhoneChassis({
           <img
             src={item.image}
             alt={item.title}
+            loading="lazy"
             draggable={false}
             decoding="async"
             ref={(node) => {
@@ -1283,7 +1312,7 @@ function PhoneChassis({
           {/* Bottom Home Indicator Bar */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-1 w-24 -translate-x-1/2 rounded-full bg-white/40 backdrop-blur-sm"
+            className="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-1 w-24 -translate-x-1/2 rounded-full bg-white/40"
           />
 
           {/* Realistic Curved OLED Edge Shading */}

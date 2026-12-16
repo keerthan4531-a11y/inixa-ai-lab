@@ -1,33 +1,27 @@
 import { useEffect } from 'react'
-import Lenis from 'lenis'
 
+/**
+ * Keeps page scrolling on the browser's native GPU compositor thread
+ * (zero JS wheel-hijack latency on laptop touchpads & mice) while providing
+ * smooth native scrolling for in-page hash anchor navigation.
+ */
 export function useLenis() {
   useEffect(() => {
-    // Check for reduced motion preference
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      const anchor = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
+      if (!anchor) return
+      const hash = anchor.getAttribute('href')
+      if (!hash || hash.length < 2) return
+      const el = document.getElementById(hash.slice(1))
+      if (!el) return
+      e.preventDefault()
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
     }
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
-    })
-
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    const frameId = requestAnimationFrame(raf)
-
-    return () => {
-      cancelAnimationFrame(frameId)
-      lenis.destroy()
-    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 }

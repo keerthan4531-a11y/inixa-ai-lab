@@ -10,6 +10,7 @@ export const DoodleHeroBackground: React.FC = () => {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      style={{ contain: 'strict', transform: 'translateZ(0)' }}
       aria-hidden="true"
     >
       {/* 1. Subtle Engineering Sketchbook Graph Paper Grid */}
@@ -31,10 +32,19 @@ export const DoodleHeroBackground: React.FC = () => {
         <rect width="100%" height="100%" fill="url(#doodle-grid)" />
       </svg>
 
-      {/* 2. Soft Ambient Color Backing Glows */}
-      <div className="absolute top-12 left-10 w-[420px] h-[420px] rounded-full bg-emerald-500/[0.08] blur-[150px]" />
-      <div className="absolute top-1/3 right-10 w-[460px] h-[460px] rounded-full bg-pink-600/[0.09] blur-[160px]" />
-      <div className="absolute bottom-10 left-1/3 w-[380px] h-[380px] rounded-full bg-cyan-500/[0.07] blur-[140px]" />
+      {/* 2. Soft Ambient Color Backing Glows (zero-cost radial gradients, identical visual glow) */}
+      <div
+        className="absolute top-0 left-0 w-[680px] h-[680px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.09) 0%, rgba(16,185,129,0.03) 40%, transparent 70%)' }}
+      />
+      <div
+        className="absolute top-1/4 right-0 w-[720px] h-[720px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(219,39,119,0.10) 0%, rgba(219,39,119,0.03) 40%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-0 left-1/4 w-[620px] h-[620px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.08) 0%, rgba(6,182,212,0.02) 40%, transparent 70%)' }}
+      />
 
       {/* 3. Hand-Drawn Living Sketchbook Vector Doodles Layer */}
       <svg
