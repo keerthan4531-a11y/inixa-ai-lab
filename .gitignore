@@ -1,3 +1,8 @@
 node_modules
 dist
 .vite
+
+# Local environment files (secrets)
+.env
+.env.local
+.env.*.local

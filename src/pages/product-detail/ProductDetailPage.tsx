@@ -4,7 +4,10 @@ import { useAllProductsMap } from '../../data/developerApps'
 import { SCREENSHOT_MAP } from '../../data/screenshotMap'
 import { DeviceMockup } from '../../components/common/DeviceMockup'
 import { ProductIcon } from '../../components/products/ProductIcons'
+import { ProductLikeButton } from '../../components/products/ProductLikeButton'
+import { ProductFeedbackModal } from '../../components/products/ProductFeedbackModal'
 import { copyToClipboard } from '../../utils/clipboard'
+import { trackEvent } from '../../utils/analytics'
 import { navigate } from '../../router'
 import {
   ART,
@@ -28,6 +31,7 @@ import {
   HardDrive,
   FileCode,
   CheckCircle2,
+  MessageSquarePlus,
 } from 'lucide-react'
 
 interface ProductDetailPageProps {
@@ -177,9 +181,11 @@ const DoodleMascot: React.FC<{
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId }) => {
   const [copiedApkIndex, setCopiedApkIndex] = useState<number | null>(null)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
 
   const allMap = useAllProductsMap()
   const product = allMap[productId] || PRODUCTS_BY_ID[productId] || ALL_PRODUCTS[0]
+  const latestApk = product.apks && product.apks.length > 0 ? product.apks[product.apks.length - 1] : null
   const prodScreenshots = SCREENSHOT_MAP[product.id] || {}
   const mascotInfo = PRODUCT_MASCOTS[product.id] || {
     kind: 'yeti' as CrewKind,
@@ -393,16 +399,34 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
 
               {/* Action Buttons: Comic CTA buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                {product.apks && product.apks.length > 0 && (
+                {latestApk && (
                   <a
-                    href={product.apks[product.apks.length - 1].downloadPath}
+                    href={latestApk.downloadPath}
                     download
+                    onClick={() =>
+                      trackEvent('apk_download', {
+                        productId: product.id,
+                        version: latestApk.version,
+                        source: 'product_hero',
+                      })
+                    }
                     className="doodle-btn doodle-btn-green px-6 py-3 text-sm font-black text-[#020612]"
                   >
                     <DoodleIcon kind="bolt" size={17} />
-                    <span>Download Latest ({product.apks[product.apks.length - 1].version})</span>
+                    <span>Download Latest ({latestApk.version})</span>
                   </a>
                 )}
+
+                <ProductLikeButton productId={product.id} />
+
+                <button
+                  type="button"
+                  onClick={() => setFeedbackOpen(true)}
+                  className="doodle-btn doodle-btn-outline px-5 py-3 text-xs font-black"
+                >
+                  <MessageSquarePlus className="h-4 w-4 text-[#ffd23f]" />
+                  <span>Rate &amp; Feedback</span>
+                </button>
 
                 <button
                   type="button"
@@ -655,6 +679,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                       <a
                         href={apk.downloadPath}
                         download
+                        onClick={() =>
+                          trackEvent('apk_download', {
+                            productId: product.id,
+                            version: apk.version,
+                            source: 'product_releases',
+                          })
+                        }
                         className={`doodle-btn px-6 py-2.5 text-xs font-black ${
                           apk.isLatest ? 'doodle-btn-green' : 'doodle-btn-outline'
                         }`}
@@ -674,6 +705,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
           </div>
         </div>
       </div>
+
+      <ProductFeedbackModal
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        productId={product.id}
+        productName={product.name}
+      />
     </div>
   )
 }

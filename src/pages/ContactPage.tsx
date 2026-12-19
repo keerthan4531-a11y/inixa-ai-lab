@@ -5,10 +5,13 @@ import { DoodleIcon } from '../components/footer/DoodleCrewFooter'
 import { DoodleCat } from '../components/doodle/DoodleCat'
 import { DoodleBird, DoodlePenguin } from '../components/doodle/DoodleCritters'
 import { ALL_PRODUCTS } from '../data/products'
+import { submitFeedback, type FeedbackCategory } from '../data/reactions'
+import { trackEvent } from '../utils/analytics'
 import { navigate } from '../router'
 import {
   Mail,
   Send,
+  Loader2,
   CheckCircle,
   Code2,
   MessageSquare,
@@ -63,24 +66,83 @@ const CONTACT_FAQS = [
   },
 ]
 
+const INITIAL_CONTACT_FORM = {
+  name: '',
+  email: '',
+  category: 'Custom Client Website / App (Low-Cost Quote)',
+  targetApp: 'BeatBox Ultra',
+  androidVersion: 'Android 14 (API 34)',
+  chipset: 'Qualcomm Snapdragon 8 Gen 3',
+  message: '',
+  includeLogcat: false,
+  logcatText: '',
+  website: '', // honeypot field: humans never fill this
+}
+
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [activeFaq, setActiveFaq] = useState<number | null>(0)
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    category: 'Custom Client Website / App (Low-Cost Quote)',
-    targetApp: 'BeatBox Ultra',
-    androidVersion: 'Android 14 (API 34)',
-    chipset: 'Qualcomm Snapdragon 8 Gen 3',
-    message: '',
-    includeLogcat: false,
-    logcatText: '',
-  })
+  const [formData, setFormData] = useState(INITIAL_CONTACT_FORM)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (submitting) return
+
+    const cleanMessage = formData.message.trim()
+    if (cleanMessage.length < 5) {
+      setSubmitError('Please write at least 5 characters so our engineers can help.')
+      return
+    }
+
+    const cleanName = formData.name.trim()
+    const cleanEmail = formData.email.trim()
+    const cleanLogcat = formData.logcatText.trim()
+    const category: FeedbackCategory = formData.category === 'Bug Telemetry' ? 'bug' : 'general'
+
+    const lines = [
+      `Contact dispatch: ${formData.category}`,
+      `Target: ${formData.targetApp}`,
+      `Android: ${formData.androidVersion}`,
+      `Device: ${formData.chipset}`,
+      '',
+      cleanMessage,
+    ]
+    if (formData.includeLogcat && cleanLogcat) {
+      lines.push('', '--- Logcat / stack trace ---', cleanLogcat)
+    }
+
+    const message = lines.join('\n')
+    if (message.length > 2000) {
+      setSubmitError(
+        'Your dispatch is a little too long. Please shorten the message or logcat snippet.',
+      )
+      return
+    }
+
+    setSubmitting(true)
+    setSubmitError(null)
+    try {
+      await submitFeedback({
+        productId: 'general',
+        category,
+        message,
+        name: cleanName || undefined,
+        email: cleanEmail || undefined,
+        website: formData.website,
+      })
+      trackEvent('feedback_submit', { productId: 'general', category })
+      setSubmitted(true)
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send your dispatch. Please try again.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -473,23 +535,17 @@ export const ContactPage: React.FC = () => {
                     Dispatch Logged Successfully!
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto font-medium leading-relaxed">
-                    Thank you! Your dispatch has been routed to the INIXA engineering inbox. Lead architect Keerthan or a core systems engineer will review the parameters and reply to <span className="font-mono text-[#00ff87]">{formData.email}</span> within 24 hours.
+                    Thank you! Your dispatch has been saved privately to the INIXA engineering
+                    inbox. Lead architect Keerthan or a core systems engineer will review the
+                    details and reply to <span className="font-mono text-[#00ff87]">{formData.email}</span>{' '}
+                    within 24 hours.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false)
-                      setFormData({
-                        name: '',
-                        email: '',
-                        category: 'Custom Client Website / App (Low-Cost Quote)',
-                        targetApp: 'BeatBox Ultra',
-                        androidVersion: 'Android 14 (API 34)',
-                        chipset: 'Qualcomm Snapdragon 8 Gen 3',
-                        message: '',
-                        includeLogcat: false,
-                        logcatText: '',
-                      })
+                      setSubmitError(null)
+                      setFormData(INITIAL_CONTACT_FORM)
                     }}
                     className="mt-4 doodle-btn doodle-btn-outline px-6 py-2.5 text-xs font-black text-white"
                   >
@@ -497,7 +553,24 @@ export const ContactPage: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <form onSubmit={handleSubmit} className="relative space-y-4 sm:space-y-5">
+                  {/* Honeypot field: hidden from humans, tempting to bots */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                  >
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-white/20">
                     <div className="flex items-center gap-2">
                       <Terminal className="w-5 h-5 text-[#00ff87]" />
@@ -549,6 +622,7 @@ export const ContactPage: React.FC = () => {
                       <input
                         type="text"
                         required
+                        maxLength={80}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Rivera (@dev)"
@@ -563,6 +637,7 @@ export const ContactPage: React.FC = () => {
                       <input
                         type="email"
                         required
+                        maxLength={120}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="alex@domain.com"
@@ -638,6 +713,7 @@ export const ContactPage: React.FC = () => {
                     <textarea
                       required
                       rows={4}
+                      maxLength={1200}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Describe the issue, requested shader feature, audio routing question, or architecture proposal..."
@@ -664,6 +740,7 @@ export const ContactPage: React.FC = () => {
                       <div className="mt-2 animate-in fade-in duration-200">
                         <textarea
                           rows={3}
+                          maxLength={600}
                           value={formData.logcatText}
                           onChange={(e) => setFormData({ ...formData, logcatText: e.target.value })}
                           placeholder="Paste adb logcat snippet or exception trace here..."
@@ -673,15 +750,36 @@ export const ContactPage: React.FC = () => {
                     )}
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border-2 border-[#ff6b6b] bg-[#2a0714] px-3.5 py-2.5 text-xs font-bold text-[#ffd6d6]"
+                    >
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b6b]" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="doodle-btn doodle-btn-green w-full justify-center py-3.5 text-xs sm:text-sm font-black text-[#020612] cursor-pointer"
+                      disabled={submitting}
+                      aria-busy={submitting}
+                      className="doodle-btn doodle-btn-green w-full justify-center py-3.5 text-xs sm:text-sm font-black text-[#020612] cursor-pointer disabled:cursor-wait disabled:opacity-70"
                     >
-                      <Send className="w-4 h-4" />
-                      <span>Transmit Dispatch to INIXA Engineering</span>
-                      <ArrowRight className="w-4 h-4" />
+                      {submitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Transmitting Dispatch...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          <span>Transmit Dispatch to INIXA Engineering</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

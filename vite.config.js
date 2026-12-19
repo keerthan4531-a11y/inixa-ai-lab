@@ -23,11 +23,39 @@ const pagesFallback = () => ({
 })
 
 let devAppsMemory = []
+let devLikesMemory = new Map()
+let devFeedbackMemory = []
+
+const readJsonBody = (req) =>
+  new Promise((resolve, reject) => {
+    let body = ''
+    req.on('data', (chunk) => {
+      body += chunk
+      if (body.length > 100_000) reject(new Error('Request body too large'))
+    })
+    req.on('end', () => {
+      try {
+        resolve(body ? JSON.parse(body) : {})
+      } catch (err) {
+        reject(err)
+      }
+    })
+    req.on('error', reject)
+  })
+
+const sendJson = (res, status, payload) => {
+  res.statusCode = status
+  res.setHeader('Content-Type', 'application/json')
+  res.setHeader('Cache-Control', 'no-store')
+  res.end(JSON.stringify(payload))
+}
 
 const devApiPlugin = () => ({
   name: 'inixa-dev-api',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
+      const pathname = new URL(req.url || '/', 'http://localhost').pathname
+
       if (req.url?.startsWith('/api/developer-apps')) {
         res.setHeader('Content-Type', 'application/json')
         if (req.method === 'GET') {
@@ -59,6 +87,103 @@ const devApiPlugin = () => ({
           return
         }
       }
+
+      // Dev-only in-memory mock for /api/likes (mirrors api/likes.js behavior).
+      if (pathname === '/api/likes') {
+        if (req.method === 'GET') {
+          const counts = {}
+          for (const [productId, visitors] of devLikesMemory) {
+            if (visitors.size > 0) counts[productId] = visitors.size
+          }
+          sendJson(res, 200, { counts })
+          return
+        }
+        if (req.method === 'POST') {
+          readJsonBody(req)
+            .then((body) => {
+              const { productId, action, visitorId } = body || {}
+              const validProduct =
+                typeof productId === 'string' && /^[a-z0-9-]{1,64}$/.test(productId.trim())
+              const validVisitor =
+                typeof visitorId === 'string' && /^[\x21-\x7e]{8,100}$/.test(visitorId.trim())
+              if (!validProduct || (action !== 'like' && action !== 'unlike') || !validVisitor) {
+                sendJson(res, 400, { error: 'Invalid like request.' })
+                return
+              }
+              const id = productId.trim()
+              const visitor = visitorId.trim()
+              const visitors = devLikesMemory.get(id) || new Set()
+              if (action === 'like') visitors.add(visitor)
+              else visitors.delete(visitor)
+              if (visitors.size > 0) devLikesMemory.set(id, visitors)
+              else devLikesMemory.delete(id)
+              sendJson(res, 200, { count: visitors.size, liked: action === 'like' })
+            })
+            .catch(() => sendJson(res, 400, { error: 'Invalid JSON body.' }))
+          return
+        }
+        sendJson(res, 405, { error: 'Method not allowed.' })
+        return
+      }
+
+      // Dev-only in-memory mock for /api/feedback (mirrors api/feedback.js validation).
+      if (pathname === '/api/feedback') {
+        if (req.method !== 'POST') {
+          sendJson(res, 405, { error: 'Method not allowed.' })
+          return
+        }
+        readJsonBody(req)
+          .then((body) => {
+            const data = body || {}
+            const productId = typeof data.productId === 'string' ? data.productId.trim() : ''
+            const category = data.category === undefined ? 'general' : data.category
+            const message = typeof data.message === 'string' ? data.message.trim() : ''
+            const hasRating =
+              data.rating !== undefined && data.rating !== null && data.rating !== ''
+            const rating = hasRating ? Number(data.rating) : null
+            const honeypot = typeof data.website === 'string' && data.website.trim() !== ''
+
+            if (honeypot) return sendJson(res, 400, { error: 'Invalid submission.' })
+            if (!/^[a-z0-9-]{1,64}$/.test(productId)) {
+              return sendJson(res, 400, { error: 'Invalid productId.' })
+            }
+            if (typeof category !== 'string' || !['bug', 'feature', 'general'].includes(category)) {
+              return sendJson(res, 400, { error: 'Invalid category.' })
+            }
+            if (message.length < 5 || message.length > 2000) {
+              return sendJson(res, 400, { error: 'Message must be between 5 and 2000 characters.' })
+            }
+            if (hasRating && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
+              return sendJson(res, 400, { error: 'Rating must be a whole number from 1 to 5.' })
+            }
+            if (!hasRating && productId !== 'general') {
+              return sendJson(res, 400, { error: 'Please choose a rating from 1 to 5.' })
+            }
+
+            const entry = {
+              id: `dev-${Date.now()}-${devFeedbackMemory.length + 1}`,
+              product_id: productId,
+              rating,
+              category,
+              message,
+              name: typeof data.name === 'string' && data.name.trim() ? data.name.trim() : null,
+              email: typeof data.email === 'string' && data.email.trim() ? data.email.trim() : null,
+              status: 'new',
+              created_at: new Date().toISOString(),
+            }
+            devFeedbackMemory.unshift(entry)
+            console.log(
+              `[dev mock] feedback saved (${devFeedbackMemory.length} total):`,
+              entry.product_id,
+              entry.category,
+              entry.rating ?? 'no-rating',
+            )
+            sendJson(res, 201, { success: true, id: entry.id })
+          })
+          .catch(() => sendJson(res, 400, { error: 'Invalid JSON body.' }))
+        return
+      }
+
       next()
     })
   },

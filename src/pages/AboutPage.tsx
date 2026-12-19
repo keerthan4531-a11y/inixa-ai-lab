@@ -910,6 +910,13 @@ export const AboutPage: React.FC = () => {
                   </div>
                 </div>
               </div>
+
+              <p className="mt-5 p-4 rounded-2xl bg-[#060e24] border border-white/30 text-xs sm:text-sm text-neutral-300 font-medium leading-relaxed">
+                <span className="font-black text-white">Website note:</span> The INIXA portal uses
+                cookieless, aggregate Vercel Web Analytics to count page views. Product likes are
+                stored under a hashed browser ID, and feedback is saved only when you choose to
+                send it. None of this exists inside the APKs themselves.
+              </p>
             </div>
 
             {/* Real Ecosystem Hardware Metrics */}
